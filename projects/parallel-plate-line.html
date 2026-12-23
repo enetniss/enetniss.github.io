@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parallel-Plate Transmission Line Matching | Elijah Netniss</title>
+  <meta name="description" content="Matching a reactive coaxial probe to a parallel-plate transmission line with a sliding shorting bar, measured from 8 to 8.5 GHz on a scalar network analyzer, and separating what the bar controls from what the test setup imposes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="../style.css?v=20261223b" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
+</head>
+<body class="brief">
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Elijah Netniss</a>
+      <nav class="nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../resume.pdf">Résumé</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
+
+    <section class="brief-hero wide">
+      <div class="hero-text">
+        <h1>Parallel-Plate Transmission Line Matching</h1>
+        <p class="summary">Matching a reactive coaxial probe to a parallel-plate transmission line with a sliding shorting bar, measured from 8 to 8.5 GHz on a scalar network analyzer, and separating what the bar controls from what the test setup imposes.</p>
+      </div>
+      <div class="hero-row">
+        <div class="hero-photo"><img src="../images/parallel-plate-bench.jpg" alt="The test bench: HP 8757D scalar network analyzer and HP 83622A sweeper on the left, cabled through a directional bridge to the aluminum parallel-plate structure on the right, with a detector on probe 2" /></div>
+        <dl class="spec"><div><dt>Scope</dt><dd>RF measurement, transmission-line analysis, and troubleshooting</dd></div><div><dt>Course</dt><dd>EEC 132A RF and Microwaves lab, UC Davis</dd></div><div><dt>Date</dt><dd>Fall 2026</dd></div><div><dt>Hardware</dt><dd>HP 83622A synthesized sweeper, HP 8757D scalar network analyzer, HP 85027A directional bridge, HP 85025A detector, 10 dB pad</dd></div><div><dt>Structure</dt><dd>20 in square aluminum plates, 0.375 in apart, two coaxial probes, sliding metal shorting bar, absorber-lined edges</dd></div></dl>
+      </div>
+    </section>
+
+    <div class="outcomes" style="grid-template-columns: repeat(4, 1fr)"><div><div class="num">~8 dB<small></small></div><div class="what">Deepest reflection dips, up from 2&ndash;3 dB</div></div><div><div class="num">3 dips<small></small></div><div class="what">Fixed at 8.06, 8.22, 8.37 GHz</div></div><div><div class="num">~1 m<small></small></div><div class="what">Fixed reflection path traced from ripple spacing</div></div><div><div class="num">TEM only<small></small></div><div class="what">Next mode cuts on at 15.7 GHz</div></div></div>
+
+    <section class="block">
+      <div class="block-head"><span class="n">01</span><h2>Summary</h2></div>
+      <div class="pas"><div><h3>Problem</h3><p>A coaxial probe feeding a parallel-plate line is strongly reactive, so nearly all incident power reflects. The task was to improve the match with a sliding shorting bar and show how the match changes across the band.</p></div><div><h3>Approach</h3><p>Modeled the bar as a short-circuited shunt stub, calibrated the scalar analyzer to a 0 dB reference, then swept 8&ndash;8.5 GHz with the bar at four distances from the probe while recording reflected power at the bridge and transmitted power at a second probe.</p></div><div><h3>Result</h3><p>Bar position changed the reflection dips from 2&ndash;3 dB to about 8 dB, but the dip frequencies never moved. I traced those frequencies to a fixed reflection path of roughly 1 m in the cabling, not to the bar.</p></div></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="n">02</span><h2>Test setup</h2></div>
+      <div class="chain-row-label">RF path</div><div class="chain"><div class="stage"><div class="k">Source</div><div class="t">HP 83622A sweeper</div><div class="v">8&ndash;8.5 GHz, 12 dBm, no modulation</div></div><div class="stage"><div class="k">Isolate</div><div class="t">10 dB pad</div><div class="v">Masks source mismatch</div></div><div class="stage"><div class="k">Separate</div><div class="t">HP 85027A bridge</div><div class="v">Splits off the reflected wave</div></div><div class="stage"><div class="k">Load</div><div class="t">Parallel plates</div><div class="v">Probe 1 feeds; bar sets the stub length</div></div><div class="stage"><div class="k">Detect</div><div class="t">HP 85025A detector</div><div class="v">Transmitted power at probe 2</div></div></div><div class="chain-row-label">Measurement</div><div class="chain"><div class="stage fw"><div class="k">Calibrate</div><div class="t">Meas &minus; Mem</div><div class="v">Through-path stored as a flat 0 dB line</div></div><div class="stage fw"><div class="k">Ch 1 (A)</div><div class="t">Reflected</div><div class="v">From the bridge</div></div><div class="stage fw"><div class="k">Ch 2 (B)</div><div class="t">Transmitted</div><div class="v">From the detector</div></div><div class="stage fw"><div class="k">Record</div><div class="t">HP 7474A plotter</div><div class="v">One sweep per bar position</div></div></div><div class="legend">Solid boxes: RF signal path. Dashed boxes: analyzer measurement and calibration.</div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="n">03</span><h2>Transmission-line model</h2></div>
+      <div class="two"><div><pre class="eqs">&lambda;   = c / f              = 35.3 to 37.5 mm
+plates &asymp; 508 mm          &gt;&gt; &lambda;/10   &rarr; distributed line
+f<sub>c</sub>  = c / 2d             &asymp; 15.7 GHz   &rarr; only TEM propagates
+
+Z<sub>in</sub> = j Z<sub>0</sub> tan(&beta;l)       shorted stub (the bar)
+       inductive  0 &lt; l &lt; &lambda;/4
+       capacitive &lambda;/4 &lt; l &lt; &lambda;/2   repeats every &lambda;/2 &asymp; 18 mm
+
+VSWR = (1 + |&Gamma;|) / (1 &minus; |&Gamma;|)     return loss = &minus;20 log|&Gamma;|</pre></div><div><p class="note">The absorber along the plate edges terminates the line in its own impedance, so the structure reduces to a first-order circuit: the probe's reactance in series with the plates, plus a shorted stub whose length is the bar-to-probe distance.</p><p class="note">Moving the bar sweeps the stub between inductive and capacitive. At the right length its reactance partly cancels the probe's, and the reflection drops. Because &beta; changes with frequency, a single bar position can only improve the match over part of the band.</p></div></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="n">04</span><h2>Measured results</h2></div>
+      <table class="matrix"><thead><tr><th>Bar to probe 1</th><th>Reflection dip depth</th><th>Dip frequencies (GHz)</th><th>Ch 2 at the dips</th></tr></thead><tbody><tr><td>0 mm (closest)</td><td>2&ndash;3 dB</td><td>8.06 / 8.22 / 8.37</td><td>Small rise</td></tr><tr><td>25 mm</td><td>~8 dB</td><td>8.07 / 8.22 / 8.37</td><td>Rises in step with each dip</td></tr><tr><td>30 mm</td><td>5&ndash;6 dB</td><td>8.07 / 8.22 / 8.37</td><td>Rises, with roll-off above 8.3 GHz</td></tr><tr><td>40 mm (farthest)</td><td>~8 dB</td><td>8.06 / 8.22 / 8.37</td><td>Rises in step with each dip</td></tr></tbody></table><figure><img src="../images/parallel-plate-sweeps.jpg" alt="Four HP 8757D printouts from 8 to 8.5 GHz, one per bar position. Channel 1 (reflected, upper trace) shows three dips at the same frequencies in every plot; the dips are shallow at 0 mm and deepest at 25 and 40 mm" /><figcaption><em>Figure 1.</em> Analyzer printouts at each bar position. Upper trace: reflected power. Lower trace: transmitted power at probe 2. 20 dB/div.</figcaption></figure><p class="note">Frequencies were read from the printout grid to about &plusmn;5 MHz and depths to about &plusmn;1 dB. The 25 mm and 40 mm positions are 15 mm apart and give the same depth, consistent with a stub that repeats every &lambda;/2 &asymp; 18 mm, though four hand-set positions cannot confirm the period.</p>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="n">05</span><h2>Analysis</h2></div>
+      <div class="decisions n3"><div class="decision"><h3>Dips that never move</h3><dl><dt>Observation</dt><dd>All four bar positions dip at the same three frequencies, spaced 152.5 MHz apart.</dd><dt>Reasoning</dt><dd>If the bar created the dips, moving it would shift them. A fixed spacing means a fixed path: &Delta;f = v / 2L gives L &asymp; 0.7&ndash;1 m.</dd><dt>Conclusion</dt><dd>A standing wave between two fixed reflection points in the cabling sets the ripple frequencies.</dd></dl></div><div class="decision"><h3>What the bar actually does</h3><dl><dt>Observation</dt><dd>Dip depth ranged from 2&ndash;3 dB at 0 mm to about 8 dB at 25 and 40 mm.</dd><dt>Reasoning</dt><dd>The bar sets the stub's reactance at the probe, which controls how much of the probe's reactance is cancelled.</dd><dt>Conclusion</dt><dd>The bar controls match quality, not where in frequency it occurs.</dd></dl></div><div class="decision"><h3>Power transfer</h3><dl><dt>Observation</dt><dd>Transmitted power at probe 2 rises at the same frequencies where reflection dips.</dd><dt>Reasoning</dt><dd>Less reflected power means more enters the plates, but the wave spreads across the plate area.</dd><dt>Conclusion</dt><dd>Probe 2 captures only part of the gain, so the two channels move together but not one for one.</dd></dl></div></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="n">06</span><h2>What I would change</h2></div>
+      <ol class="lessons"><li><span><b>Use a vector network analyzer.</b> A scalar analyzer measures magnitude only, so it cannot say whether the probe is capacitive or inductive. A calibrated VNA would give the probe's actual impedance and remove the cable ripple through error correction.</span></li><li><span><b>Calibrate against a short or open.</b> The plotted cursor readings are differences between two points. An open or short reference would turn them into absolute |&Gamma;| and let the bar positions be ranked directly.</span></li><li><span><b>Step the bar in finer increments.</b> Moving the bar in about 2 mm steps across one 18 mm period would map the stub's full inductive-to-capacitive cycle instead of sampling four points.</span></li></ol>
+    </section>
+
+    <div class="next-prev">
+      <a href="x-band-plane-waves.html">← Plane Waves &amp; Polarization at X&#8209;Band</a>
+      <a href="satellite-rf-link.html">3.8 GHz RF Link &amp; Satellite Receiver →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="label">© 2026 Elijah Netniss</span>
+      <div class="links">
+        <a href="../resume.pdf">Résumé</a>
+        <a href="https://www.linkedin.com/in/elijah-netniss/">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
