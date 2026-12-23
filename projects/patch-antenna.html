@@ -43,8 +43,8 @@
     <article class="writeup">
       <div class="results">
         <div class="panel"><div class="big">2.5 GHz</div><div class="label">Design frequency</div></div>
-        <div class="panel"><div class="big">1.9 dBi</div><div class="label">Single patch gain</div></div>
-        <div class="panel"><div class="big">4.2 dBi</div><div class="label">Array gain</div></div>
+        <div class="panel"><div class="big">0.95 dBi</div><div class="label">Single patch gain</div></div>
+        <div class="panel"><div class="big">2.91 dBi</div><div class="label">Array gain</div></div>
       </div>
 
       <h2>Design</h2>
@@ -74,7 +74,7 @@
       <p>Both boards resonated 1&ndash;2% below the 2.5 GHz target: 32 MHz low for the single patch and 41 MHz low for the array. Because both shifted by about the same amount, the likely cause is the fabricated FR-4 having a slightly higher permittivity (about 4.6) than the 4.5 used in simulation. The measured &minus;10 dB bandwidths were about 20% narrower than simulated, consistent with the shallower measured match.</p>
 
       <h2>Gain</h2>
-      <p>I measured gain with the VNA using the Friis transmission equation. The single patch measured 1.9 dBi and the array 4.2 dBi. I traced the gap between simulated and measured gain to loss in the FR-4 substrate.</p>
+      <p>I measured gain with the VNA by placing each antenna 44 inches from a TSA800 reference antenna with a known gain of 8.8 dBi and solving the Friis transmission equation. The single patch measured 0.95 dBi and the array 2.91 dBi, an improvement of about 2 dB against the 3 dB HFSS predicted. HFSS gave 2.82 and 5.83 dBi at boresight. Most of the loss is in the FR-4 substrate, which held the simulated radiation efficiency to 44% for the single patch and 49% for the array.</p>
 
       <!-- To add a figure:
       <figure>

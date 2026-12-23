@@ -32,7 +32,7 @@
 
     <section class="project-hero">
       <h1>Dice Game State Machine on FPGA</h1>
-      <img class="project-photo" src="../images/fpga-dice-game.jpg" alt="Hand-drawn preliminary state diagram for the dice game, with states for reset, ready to roll, turn counter, roll die, check for 6, accept or reject, add numbers, and the win and lose checks" />
+      <!-- Photo: save it as images/fpga-dice-game.jpg and replace this comment with <img class="project-photo" src="../images/fpga-dice-game.jpg" alt="Describe the photo" /> -->
       <p class="subtitle">A dice game called 23, built as a one-hot Moore state machine in Quartus schematic capture and run on an FPGA board with switches, buttons, LEDs, and seven-segment displays.</p>
       <div class="params">
         <div><div class="label">Year</div><div class="value">2025</div></div>
@@ -48,7 +48,7 @@
       </div>
 
       <h2>The game</h2>
-      <p>The goal is to score exactly 23 points in as few rolls as possible. After each roll the player chooses whether to add the die to their score, except a six, which is added automatically. Going over 23 or reaching nine turns loses. A lab partner and I designed, built, and debugged it together, and the photo above is our first state diagram from the pre-lab.</p>
+      <p>The goal is to score exactly 23 points in as few rolls as possible. After each roll the player chooses whether to add the die to their score, except a six, which is added automatically. Going over 23 or reaching nine turns loses. A lab partner and I designed, built, and debugged it together.</p>
 
       <h2>State machine</h2>
       <p>The final design is a nine-state Moore machine. We chose one-hot encoding, one flip-flop per state, because it let us write each next-state equation by inspection with no Karnaugh maps, and because tying each state to an LED showed exactly where the machine was while debugging. FPGAs have flip-flops to spare, so the extra state bits cost nothing.</p>
