@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microstrip Patch Antenna & 2-Element Array | Elijah Netniss</title>
+  <meta name="description" content="A 2.5 GHz patch antenna and two-element array on FR-4, taken from simulation through fabrication and measurement." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Elijah Netniss</a>
+      <nav class="nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#about">About</a>
+        <a href="../resume.pdf">Résumé</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
+
+    <section class="project-hero">
+      <h1>Microstrip Patch Antenna &amp; 2&#8209;Element Array</h1>
+      <img class="project-photo" src="../images/patch-antenna.jpg" alt="The fabricated single patch antenna (left) and two-element array (right) on FR-4, each with an SMA connector, next to a ruler" />
+      <p class="subtitle">A 2.5 GHz patch antenna and two-element array on FR-4, taken from simulation through fabrication and measurement.</p>
+      <div class="params">
+        <div><div class="label">Year</div><div class="value">2026</div></div>
+        <div><div class="label">Tools</div><div class="value">Ansys HFSS, Keysight ADS, VNA</div></div>
+      </div>
+    </section>
+
+    <article class="writeup">
+      <div class="results">
+        <div class="panel"><div class="big">2.5 GHz</div><div class="label">Design frequency</div></div>
+        <div class="panel"><div class="big">1.9 dBi</div><div class="label">Single patch gain</div></div>
+        <div class="panel"><div class="big">4.2 dBi</div><div class="label">Array gain</div></div>
+      </div>
+
+      <h2>Design</h2>
+      <p>I designed and simulated a 2.5 GHz microstrip patch antenna and a two-element array on FR-4, then built both.</p>
+
+      <h2>Simulated vs. measured S<sub>11</sub></h2>
+      <p>After fabrication I measured each board's S<sub>11</sub> on a calibrated two-port VNA and compared it with the HFSS model.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th></th><th colspan="2">Single patch</th><th colspan="2">Two-element array</th></tr>
+          <tr><th></th><th>HFSS</th><th>Measured</th><th>HFSS</th><th>Measured</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Resonance</td><td>2.502 GHz</td><td>2.470 GHz</td><td>2.501 GHz</td><td>2.460 GHz</td></tr>
+          <tr><td>Minimum |S<sub>11</sub>|</td><td>&minus;18.83 dB</td><td>&minus;15.77 dB</td><td>&minus;19.27 dB</td><td>&minus;16.13 dB</td></tr>
+          <tr><td>&minus;10 dB bandwidth</td><td>56.8 MHz</td><td>44.1 MHz</td><td>74.5 MHz</td><td>60.8 MHz</td></tr>
+        </tbody>
+      </table>
+      <figure>
+        <img src="../images/patch-s11-basic.png" alt="Single patch S11 versus frequency: measured minimum of -15.77 dB at 2.470 GHz, HFSS minimum of -18.83 dB at 2.502 GHz" />
+        <figcaption><em>Figure 1.</em> Single patch: measured S<sub>11</sub> (VNA, at boresight) and HFSS simulation.</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/patch-s11-array.png" alt="Two-element array S11 versus frequency: measured minimum of -16.13 dB at 2.460 GHz, HFSS minimum of -19.27 dB at 2.501 GHz" />
+        <figcaption><em>Figure 2.</em> Two-element array: measured S<sub>11</sub> (VNA, at boresight) and HFSS simulation.</figcaption>
+      </figure>
+      <p>Both boards resonated 1&ndash;2% below the 2.5 GHz target: 32 MHz low for the single patch and 41 MHz low for the array. Because both shifted by about the same amount, the likely cause is the fabricated FR-4 having a slightly higher permittivity (about 4.6) than the 4.5 used in simulation. The measured &minus;10 dB bandwidths were about 20% narrower than simulated, consistent with the shallower measured match.</p>
+
+      <h2>Gain</h2>
+      <p>I measured gain with the VNA using the Friis transmission equation. The single patch measured 1.9 dBi and the array 4.2 dBi. I traced the gap between simulated and measured gain to loss in the FR-4 substrate.</p>
+
+      <!-- To add a figure:
+      <figure>
+        <div class="thumb"><img src="../images/patch-antenna-fig1.png" alt=""></div>
+        <figcaption><em>Figure 1.</em> Caption</figcaption>
+      </figure>
+      -->
+    </article>
+
+    <div class="next-prev">
+      <span></span>
+      <a href="dipole-loop-antennas.html">Dipole &amp; Loop Antennas →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="label">© 2026 Elijah Netniss</span>
+      <div class="links">
+        <a href="../resume.pdf">Résumé</a>
+        <a href="https://www.linkedin.com/in/elijah-netniss/">LinkedIn</a>
+        <a href="https://github.com/enetniss">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

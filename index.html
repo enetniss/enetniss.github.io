@@ -4,65 +4,205 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elijah Netniss</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 850px;
-      margin: 60px auto;
-      padding: 0 24px;
-      line-height: 1.6;
-      background-color: #000;
-      color: #fff;
-    }
-
-    h1 {
-      font-size: 2.2rem;
-      margin-bottom: 0;
-    }
-
-    h2 {
-      margin-top: 2rem;
-      border-bottom: 1px solid #444;
-      padding-bottom: 0.3rem;
-    }
-
-    a {
-      color: #8ab4ff;
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .subtitle {
-      color: #bbb;
-      margin-top: 0.25rem;
-    }
-  </style>
+  <meta name="description" content="Elijah Netniss: electrical engineering student at UC Davis working on RF, antennas, and communications systems." />
+  <meta property="og:title" content="Elijah Netniss" />
+  <meta property="og:description" content="Electrical engineering portfolio: RF, antennas, and communications systems." />
+  <meta property="og:url" content="https://netniss.com/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
 </head>
 <body>
-  <h1>Elijah Netniss</h1>
-  <p class="subtitle">Electrical Engineering | RF & Communications | Space Systems</p>
 
-  <h2>About</h2>
-  <p>
-    I am an electrical engineering student at UC Davis focused on RF and communications,
-    embedded systems, and space systems engineering.
-  </p>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Elijah Netniss</a>
+      <nav class="nav">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="resume.pdf">Résumé</a>
+      </nav>
+    </div>
+  </header>
 
-  <h2>Projects</h2>
-  <ul>
-    <li><strong>FPGA Finite State Machine:</strong> Digital logic design using Verilog, Quartus Prime, and ModelSim.</li>
-    <li><strong>RISC-V Matrix Rotation:</strong> Instruction trace analysis, cache simulation, and performance tradeoff evaluation.</li>
-    <li><strong>CubeSat ADCS Work:</strong> Prototype testing and embedded C work for a student CubeSat project.</li>
-  </ul>
+  <main class="wrap">
 
-  <h2>Links</h2>
-  <p>
-    <a href="#">Résumé</a> |
-    <a href="https://www.linkedin.com/in/elijah-netniss/">LinkedIn</a> |
-    <a href="https://github.com/enetniss">GitHub</a>
-  </p>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <img class="headshot" src="images/elijah.jpg" alt="Photo of Elijah Netniss" width="240" height="240" />
+      <div>
+      <h1>Elijah Netniss</h1>
+      <p class="subtitle">
+        Electrical engineering student at UC Davis, working on RF, antennas,
+        and communications systems.
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="resume.pdf">Résumé</a>
+        <a class="btn" href="https://www.linkedin.com/in/elijah-netniss/">LinkedIn</a>
+        <a class="btn" href="https://github.com/enetniss">GitHub</a>
+      </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+      </div>
+
+      <!-- To add a project: copy one <li> block and change the link and text. -->
+      <ul class="project-list">
+        <li>
+          <a href="projects/patch-antenna.html">
+            <h3>Microstrip Patch Antenna &amp; 2&#8209;Element Array</h3>
+            <p>A 2.5 GHz patch antenna and two-element array on FR-4, designed, built, and measured on a VNA.</p>
+            <div class="tags"><span class="tag">Ansys HFSS</span><span class="tag">Keysight ADS</span><span class="tag">VNA</span></div>
+          </a>
+        </li>
+        <li>
+          <a href="projects/dipole-loop-antennas.html">
+            <h3>Dipole &amp; Loop Antennas</h3>
+            <p>A 1.5 GHz dipole with balun and a one-wavelength loop, fabricated and characterized.</p>
+            <div class="tags"><span class="tag">Ansys HFSS</span><span class="tag">VNA</span><span class="tag">Balun</span></div>
+          </a>
+        </li>
+        <li>
+          <a href="projects/rf-link-budgets.html">
+            <h3>Anechoic Chamber &amp; RF Link Budgets</h3>
+            <p>Horn-to-horn link budgets at 3.8 GHz and X-band, verified against Friis in an anechoic chamber.</p>
+            <div class="tags"><span class="tag">Horn antennas</span><span class="tag">Spectrum analyzer</span></div>
+          </a>
+        </li>
+        <li>
+          <a href="projects/sound-tracking-robot.html">
+            <h3>Sound-Tracking Robot</h3>
+            <p>Analog front end, digital filtering, and PWM motor control. Finished the course in 19 s against a 40 s limit.</p>
+            <div class="tags"><span class="tag">Analog circuits</span><span class="tag">PCB</span><span class="tag">Embedded C</span></div>
+          </a>
+        </li>
+        <li>
+          <a href="projects/fpga-dice-game.html">
+            <h3>Dice Game State Machine on FPGA</h3>
+            <p>A nine-state Moore machine with an adder, seven-segment display drivers, and debounced inputs.</p>
+            <div class="tags"><span class="tag">Quartus Prime</span><span class="tag">Digital logic</span></div>
+          </a>
+        </li>
+        <li>
+          <a href="projects/udp-congestion-control.html">
+            <h3>Congestion Control over UDP</h3>
+            <p>Reliable UDP transport with a delay-based congestion controller: 64% lower delay than TCP Reno.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Wireshark</span><span class="tag">Docker</span></div>
+          </a>
+        </li>
+        <li>
+          <a href="projects/riscv-cache-analysis.html">
+            <h3>Cache &amp; Pipeline Analysis for Matrix Rotation</h3>
+            <p>RISC-V trace analysis of three algorithms and a full sweep of cache designs within a 64-word budget.</p>
+            <div class="tags"><span class="tag">RISC-V</span><span class="tag">Computer architecture</span><span class="tag">Cache simulation</span></div>
+          </a>
+        </li>
+        <li>
+          <a href="projects/cubesat-reaction-wheels.html">
+            <h3>CubeSat Reaction Wheels</h3>
+            <p>Early testing of hard disk drives as low-cost reaction wheels for a NASA CubeSat Launch Initiative project.</p>
+            <div class="tags"><span class="tag">Embedded C</span><span class="tag">Electro-mechanical testing</span></div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section id="experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+      </div>
+      <ul class="xp-list">
+        <li>
+          <div>
+            <h3>Systems Engineering Intern</h3>
+            <p class="org">Northrop Grumman, Communications Systems</p>
+            <p>Built a Python calibration and telemetry analysis tool for a communications satellite RF payload, replacing manual spreadsheet workflows.</p>
+          </div>
+          <span class="date">Jun – Sep 2026</span>
+        </li>
+        <li>
+          <div>
+            <h3>Electrical Engineering Intern</h3>
+            <p class="org">Sacramento Municipal Utility District, Power Systems</p>
+            <p>Audited as-built transformers, breakers, and CTs/PTs against one-line and design drawings at 12+ energized substations.</p>
+          </div>
+          <span class="date">Dec 2025 – May 2026</span>
+        </li>
+        <li>
+          <div>
+            <h3>Undergraduate Lab Assistant, Circuits II</h3>
+            <p class="org">UC Davis, Electrical and Computer Engineering</p>
+            <p>Lead lab sessions of 30+ students on bench instruments, and diagnose faults in their circuits from measured waveforms.</p>
+          </div>
+          <span class="date">Jun 2025 – Present</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills">
+      <div class="section-head">
+        <h2>Skills</h2>
+      </div>
+      <div class="skills">
+        <div class="panel">
+          <span class="label">RF &amp; Antennas</span>
+          <ul><li>Patch, dipole, loop, and horn antennas</li><li>Impedance matching</li><li>S-parameters</li><li>Radiation patterns</li><li>Link budgets</li></ul>
+        </div>
+        <div class="panel">
+          <span class="label">Test &amp; Measurement</span>
+          <ul><li>VNA</li><li>Spectrum analyzer</li><li>Anechoic chamber</li><li>Oscilloscopes</li><li>Function generators, DMMs, supplies</li></ul>
+        </div>
+        <div class="panel">
+          <span class="label">Circuits &amp; Embedded</span>
+          <ul><li>Op-amp amplifiers and filters</li><li>PCB bring-up</li><li>Digital filters</li><li>PWM motor control</li><li>Microcontrollers, FPGAs</li></ul>
+        </div>
+        <div class="panel">
+          <span class="label">Software</span>
+          <ul><li>Python</li><li>C/C++</li><li>MATLAB</li><li>Ansys HFSS, Keysight ADS</li><li>LTspice, Quartus Prime</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about">
+      <div class="section-head">
+        <h2>About</h2>
+      </div>
+      <div class="about">
+        <p>
+          I'm an electrical engineering student at UC Davis, finishing my B.S. in June 2027
+          and continuing into the M.S. in Fall 2027. Most of my work is in RF and antennas:
+          designing and simulating in HFSS and ADS, then building the hardware and measuring
+          it on a VNA and in an anechoic chamber.
+        </p>
+        <p>
+          The best way to reach me is a message on
+          <a href="https://www.linkedin.com/in/elijah-netniss/">LinkedIn</a>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="label">© 2026 Elijah Netniss</span>
+      <div class="links">
+        <a href="resume.pdf">Résumé</a>
+        <a href="https://www.linkedin.com/in/elijah-netniss/">LinkedIn</a>
+        <a href="https://github.com/enetniss">GitHub</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
