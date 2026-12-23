@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plane Waves & Polarization at X-Band | Elijah Netniss</title>
-  <meta name="description" content="Horn-to-horn measurements from 8 to 12 GHz in an anechoic chamber: Friis power transfer, polarization loss, RF absorbers, and standing waves." />
+  <meta name="description" content="Horn-to-horn measurements from 8 to 12 GHz in an anechoic chamber, testing Friis power transfer, polarization loss, RF absorbers, and standing waves against theory, and troubleshooting where they disagreed." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
 </head>
-<body>
+<body class="brief">
 
   <header class="topbar">
     <div class="wrap">
@@ -30,53 +30,41 @@
   <main class="wrap">
     <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
 
-    <section class="project-hero">
-      <h1>Plane Waves &amp; Polarization at X&#8209;Band</h1>
-      <img class="project-photo" src="../images/x-band-chamber.jpg" alt="Inside the anechoic chamber: pyramidal absorber on the walls and floor, a test antenna on its mount in front, and the receiving antenna at the far end" />
-      <p class="subtitle">Horn-to-horn measurements from 8 to 12 GHz in an anechoic chamber: Friis power transfer, polarization loss, RF absorbers, and standing waves.</p>
-      <div class="params">
-        <div><div class="label">Year</div><div class="value">2026</div></div>
-        <div><div class="label">Tools</div><div class="value">X-band horns, sweep oscillator, spectrum analyzer</div></div>
+    <section class="brief-hero">
+      <div>
+        <h1>Plane Waves &amp; Polarization at X&#8209;Band</h1>
+        <p class="summary">Horn-to-horn measurements from 8 to 12 GHz in an anechoic chamber, testing Friis power transfer, polarization loss, RF absorbers, and standing waves against theory, and troubleshooting where they disagreed.</p>
+        <dl class="spec"><div><dt>Scope</dt><dd>RF measurement, analysis, and troubleshooting</dd></div><div><dt>Course</dt><dd>EEC 132A RF and Microwaves lab, UC Davis</dd></div><div><dt>Date</dt><dd>Fall 2026</dd></div><div><dt>Hardware</dt><dd>HP 8350B sweep oscillator, HP 8349 amplifier, X-band standard gain horns, spiral antenna, HP 8563E spectrum analyzer</dd></div><div><dt>Environment</dt><dd>Open-top anechoic chamber</dd></div></dl>
       </div>
+      <div class="hero-photo"><img src="../images/x-band-chamber.jpg" alt="Inside the anechoic chamber: pyramidal absorber on the walls and floor, a test antenna on its mount in front, and the receiving antenna at the far end" /></div>
     </section>
 
-    <article class="writeup">
-      <div class="results">
-        <div class="panel"><div class="big">&ge;44 dB</div><div class="label">Pyramidal absorber attenuation</div></div>
-        <div class="panel"><div class="big">~20 dB</div><div class="label">Cross-polarization drop</div></div>
-        <div class="panel"><div class="big">12.5 mm</div><div class="label">Peak spacing at 12 GHz (&lambda;/2 = 12.49 mm)</div></div>
-      </div>
+    <div class="outcomes" style="grid-template-columns: repeat(4, 1fr)"><div><div class="num">&ge;44 dB<small></small></div><div class="what">Pyramidal absorber attenuation</div></div><div><div class="num">~20 dB<small></small></div><div class="what">Cross-polarization isolation</div></div><div><div class="num">12.5 mm<small></small></div><div class="what">Standing-wave peak spacing vs. 12.49 mm (&lambda;/2)</div></div><div><div class="num">8&ndash;12 GHz<small></small></div><div class="what">Far field verified across the band</div></div></div>
 
-      <h2>Setup</h2>
-      <p>Two X-band standard gain horns faced each other about 8.5 ft apart in an open-top anechoic chamber. An HP 8350B sweep oscillator and amplifier drove the transmit horn, and an HP 8563E spectrum analyzer read the received power. With a 16.3 cm aperture diagonal, the far-field distance 2D<sup>2</sup>/&lambda; was 1.42 m at 8 GHz and 2.13 m at 12 GHz, so the link was in the far field across the band.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">01</span><h2>Summary</h2></div>
+      <div class="pas"><div><h3>Problem</h3><p>Verify the physics of a free-space RF link (power transfer, polarization, absorption, and reflection) with real X-band hardware.</p></div><div><h3>Approach</h3><p>Built a horn-to-horn link in the chamber, checked the far-field condition, then swept frequency, horn rotation, absorber type, and receiver position while reading the spectrum analyzer.</p></div><div><h3>Result</h3><p>Polarization, absorber, and standing-wave results matched theory. The link gain did not, and I traced it to a damaged receive cable.</p></div></div>
+    </section>
 
-      <h2>Power transfer and absorbers</h2>
-      <table class="data-table">
-        <thead>
-          <tr><th></th><th>8 GHz</th><th>10 GHz</th><th>12 GHz</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Transmit power</td><td>21.0 dBm</td><td>17.6 dBm</td><td>19.6 dBm</td></tr>
-          <tr><td>Received power</td><td>&minus;41.0 dBm</td><td>&minus;41.0 dBm</td><td>&minus;41.5 dBm</td></tr>
-          <tr><td>Free-space path loss</td><td>58.8 dB</td><td>60.7 dB</td><td>62.3 dB</td></tr>
-        </tbody>
-      </table>
-      <p>Solving the Friis equation gave horn gains near 0 dBi, well below the roughly 20 dBi expected from the aperture. The received power jumped whenever the receive cable was moved, which pointed to a damaged cable or connector on the receive side.</p>
-      <p>Placing absorber in the path at 8 GHz showed how much shape matters. Flat foam cut the signal by 14 dB. Pyramidal absorber brought it to the &minus;85.5 dBm noise floor, at least 44 dB down, because the tapered pyramids ease the wave from free-space impedance into the lossy material instead of reflecting it.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">02</span><h2>Test setup</h2></div>
+      <div class="chain"><div class="stage"><div class="k">Source</div><div class="t">Sweep oscillator</div><div class="v">8, 10, 12 GHz CW</div></div><div class="stage"><div class="k">Condition</div><div class="t">Pad + amplifier</div><div class="v">18&ndash;21 dBm into the horn</div></div><div class="stage"><div class="k">Radiate</div><div class="t">Tx horn</div><div class="v">Rotatable for polarization</div></div><div class="stage"><div class="k">Path</div><div class="t">2.59 m free space</div><div class="v">Far field: 1.42&ndash;2.13 m</div></div><div class="stage"><div class="k">Receive</div><div class="t">Rx horn / spiral</div><div class="v">Or a metal reflector for standing waves</div></div><div class="stage fw"><div class="k">Measure</div><div class="t">Spectrum analyzer</div><div class="v">Received power</div></div></div>
+    </section>
 
-      <h2>Polarization</h2>
-      <p>I rotated the transmit horn in 10&deg; steps from &minus;90&deg; to +90&deg;. Starting co-polarized, the received power followed the cos<sup>2</sup>&theta; shape and fell 30&ndash;40 dB at &plusmn;90&deg;. Starting cross-polarized, the received power at 0&deg; sat about 20 dB below the co-polarized level at all three frequencies. With a circularly polarized spiral antenna as the receiver, the power varied by less than 5 dB over a full 180&deg; rotation.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">03</span><h2>Theory vs. measurement</h2></div>
+      <table class="matrix"><thead><tr><th>Test</th><th>Theory</th><th>Measured</th><th>Result</th></tr></thead><tbody><tr><td>Polarization, co-polarized start</td><td>cos<sup>2</sup>&theta; with nulls at &plusmn;90&deg;</td><td>cos<sup>2</sup>&theta; shape, 30&ndash;40 dB down at &plusmn;90&deg;</td><td><span class="badge pass">Match</span></td></tr><tr><td>Polarization, spiral receiver</td><td>Circular: flat response at &minus;3 dB</td><td>Less than 5 dB variation over 180&deg;</td><td><span class="badge pass">Match</span></td></tr><tr><td>Absorber</td><td>Pyramids beat flat foam</td><td>Flat 14 dB; pyramidal to noise floor, &ge; 44 dB</td><td><span class="badge pass">Match</span></td></tr><tr><td>Standing-wave spacing</td><td>&lambda;/2: 18.7, 15.0, 12.5 mm</td><td>17.5, 15.0, 12.5 mm (&plusmn;2.5 mm)</td><td><span class="badge pass">Match</span></td></tr><tr><td>Standing-wave nulls</td><td>Perfect nulls off a metal sheet</td><td>Effective |&Gamma;| 0.32&ndash;0.49</td><td><span class="badge note">Explained</span></td></tr><tr><td>Horn gain from Friis</td><td>About 20 dBi from aperture</td><td>About 0 dBi</td><td><span class="badge warn">Off</span></td></tr></tbody></table>
+    </section>
 
-      <h2>Standing waves</h2>
-      <p>Reflecting the beam off a metal sheet and stepping the receive horn in 2.5 mm increments produced a standing wave. The spacing between peaks shrank with frequency as theory predicts. The best peak pairs were 17.5, 15.0, and 12.5 mm at 8, 10, and 12 GHz, against &lambda;/2 values of 18.74, 14.99, and 12.49 mm. The nulls were not perfect because the horn faced the sheet and picked up the reflected wave more strongly than the incident one.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">04</span><h2>Troubleshooting and analysis</h2></div>
+      <div class="decisions n3"><div class="decision"><h3>Link gain 20 dB low</h3><dl><dt>Observation</dt><dd>Received power was flat with frequency and gave horn gains near 0 dBi.</dd><dt>Evidence</dt><dd>Power jumped whenever the receive cable was moved or straightened.</dd><dt>Conclusion</dt><dd>A damaged receive cable or connector, not the horns, set the measured gain.</dd></dl></div><div class="decision"><h3>Imperfect standing-wave nulls</h3><dl><dt>Observation</dt><dd>Peak-to-null ratios of only 5.8&ndash;9.3 dB.</dd><dt>Cause</dt><dd>The Rx horn faced the sheet, so it picked up the reflected wave far more strongly than the incident one.</dd><dt>Insight</dt><dd>Mean peak spacing ran consistently below &lambda;/2, a systematic sign of multiple reflections.</dd></dl></div><div class="decision"><h3>Why pyramids win</h3><dl><dt>Observation</dt><dd>Flat foam: 14 dB. Pyramidal: at least 44 dB.</dd><dt>Cause</dt><dd>The taper gradually transitions the wave from free-space impedance into the lossy material.</dd><dt>Result</dt><dd>Little energy reflects at the surface, so almost all of it is absorbed.</dd></dl></div></div>
+    </section>
 
-      <!-- To add a figure:
-      <figure>
-        <div class="thumb"><img src="../images/x-band-plane-waves-fig1.png" alt=""></div>
-        <figcaption><em>Figure 1.</em> Caption</figcaption>
-      </figure>
-      -->
-    </article>
+    <section class="block">
+      <div class="block-head"><span class="n">05</span><h2>What I would change</h2></div>
+      <ol class="lessons"><li><span><b>Qualify cables before the run.</b> A two-minute VNA check of each cable's loss would have caught the bad receive cable and saved the gain measurement.</span></li><li><span><b>Measure the range distance.</b> The 8.5 ft separation was a lab nominal value; measuring it removes a source of error in every Friis calculation.</span></li><li><span><b>Step finer near peaks.</b> The 2.5 mm step limited standing-wave accuracy to about 20% of &lambda;/2 at 12 GHz.</span></li></ol>
+    </section>
 
     <div class="next-prev">
       <a href="loop-antenna.html">← One-Wavelength Loop Antenna</a>

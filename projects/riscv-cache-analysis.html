@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cache & Pipeline Analysis for Matrix Rotation | Elijah Netniss</title>
-  <meta name="description" content="RISC-V trace analysis of three ways to rotate a matrix, and a sweep of every cache design within a 64-word budget." />
+  <meta name="description" content="Trace-driven analysis of three RISC-V implementations of in-place matrix rotation (instruction mix, locality, load-use hazards, and branch prediction), followed by a sweep of every cache design within a 64-word budget." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
 </head>
-<body>
+<body class="brief">
 
   <header class="topbar">
     <div class="wrap">
@@ -30,74 +30,35 @@
   <main class="wrap">
     <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
 
-    <section class="project-hero">
-      <h1>Cache &amp; Pipeline Analysis for Matrix Rotation</h1>
-      <!-- Photo: save it as images/riscv-cache-analysis.jpg and replace this comment with <img class="project-photo" src="../images/riscv-cache-analysis.jpg" alt="Describe the photo" /> -->
-      <p class="subtitle">RISC-V trace analysis of three ways to rotate a matrix, and a sweep of every cache design within a 64-word budget.</p>
-      <div class="params">
-        <div><div class="label">Year</div><div class="value">2025</div></div>
-        <div><div class="label">Tools</div><div class="value">RISC-V traces, cache simulation</div></div>
+    <section class="brief-hero no-photo">
+      <div>
+        <h1>Cache &amp; Pipeline Analysis for Matrix Rotation</h1>
+        <p class="summary">Trace-driven analysis of three RISC-V implementations of in-place matrix rotation (instruction mix, locality, load-use hazards, and branch prediction), followed by a sweep of every cache design within a 64-word budget.</p>
       </div>
+      <dl class="spec"><div><dt>Scope</dt><dd>Individual project, UC Davis EEC 170 Computer Architecture</dd></div><div><dt>Date</dt><dd>Fall 2025</dd></div><div><dt>Algorithms</dt><dd>Transpose-based, layer-by-layer, recursive divide-and-conquer</dd></div><div><dt>Tools</dt><dd>RISC-V dynamic instruction traces, cache simulation</dd></div></dl>
     </section>
 
-    <article class="writeup">
-      <div class="results">
-        <div class="panel"><div class="big">9,471</div><div class="label">Total misses, best design</div></div>
-        <div class="panel"><div class="big">16-word</div><div class="label">Line size</div></div>
-        <div class="panel"><div class="big">4-way</div><div class="label">Associativity</div></div>
-      </div>
+    <div class="outcomes" style="grid-template-columns: repeat(4, 1fr)"><div><div class="num">9,471<small></small></div><div class="what">Total misses, chosen cache</div></div><div><div class="num">16-word<small></small></div><div class="what">Line size, 4-way associative</div></div><div><div class="num">97%<small></small></div><div class="what">Static branch prediction, layer version</div></div><div><div class="num">75%<small></small></div><div class="what">Loads with a load-use hazard, layer version</div></div></div>
 
-      <h2>Overview</h2>
-      <p>I compared three RISC-V implementations of in-place matrix rotation: a transpose-based version, a layer-by-layer version that rotates one ring at a time, and a recursive divide-and-conquer version. From their dynamic instruction traces I measured instruction mix, locality, load-use hazards, and branch prediction, then used the traces to choose a cache.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">01</span><h2>Summary</h2></div>
+      <div class="pas"><div><h3>Problem</h3><p>Explain how three ways of rotating a matrix stress a pipeline and memory differently, and pick one cache that serves all three within 64 words.</p></div><div><h3>Approach</h3><p>Measured instruction mix, temporal and spatial locality, load-use hazards, and static branch prediction from each trace, then simulated every legal cache configuration.</p></div><div><h3>Result</h3><p>A 16-word line, 4-way cache minimized total misses across all three programs, and each metric traced back to how the code is written.</p></div></div>
+    </section>
 
-      <h2>Instruction mix</h2>
-      <table class="data-table">
-        <thead>
-          <tr><th></th><th>Load</th><th>Store</th><th>Branch</th><th>Jump</th><th>ALU</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Layer</td><td>12.8%</td><td>12.8%</td><td>3.4%</td><td>3.3%</td><td>67.7%</td></tr>
-          <tr><td>Divide and conquer</td><td>23.4%</td><td>23.4%</td><td>5.8%</td><td>5.8%</td><td>41.6%</td></tr>
-        </tbody>
-      </table>
-      <p>The layer version is mostly ALU work: index arithmetic and ring bookkeeping. The recursive version revisits many small sub-blocks, so a larger share of its instructions are loads, stores, and control flow. I grouped instructions by behavior instead of encoding format because that maps directly onto the memory and control questions.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">02</span><h2>Method</h2></div>
+      <div class="chain"><div class="stage"><div class="k">Input</div><div class="t">RISC-V traces</div><div class="v">Three rotation algorithms</div></div><div class="stage"><div class="k">Classify</div><div class="t">Instruction mix</div><div class="v">By behavior: load, store, branch, jump, ALU</div></div><div class="stage"><div class="k">Locality</div><div class="t">Reuse metrics</div><div class="v">Reuse within 100 accesses; same 32-byte block</div></div><div class="stage"><div class="k">Pipeline</div><div class="t">Hazards + branches</div><div class="v">Load-use pairs, static prediction accuracy</div></div><div class="stage fw"><div class="k">Cache</div><div class="t">Design sweep</div><div class="v">Every line size and associativity in 64 words</div></div></div>
+    </section>
 
-      <h2>Locality</h2>
-      <p>For temporal locality I measured how often a matrix address reappears within the next 100 matrix accesses: about 0.50 for the transpose and layer versions and 0.60 for divide and conquer, which revisits sub-blocks through recursion. For spatial locality I measured how often two consecutive accesses fall in the same 32-byte block. The transpose version scans along rows and scored about 0.47, divide and conquer about 0.09, and the layer version almost zero, because it jumps between distant elements on each ring.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">03</span><h2>Trace analysis</h2></div>
+      <table class="matrix"><thead><tr><th></th><th>Loads / stores</th><th>ALU</th><th>Temporal locality</th><th>Spatial locality</th><th>Load-use hazards</th><th>Static prediction</th></tr></thead><tbody><tr><td>Transpose</td><td>&mdash;</td><td>&mdash;</td><td>0.50</td><td>0.47</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>Layer</td><td>12.8% / 12.8%</td><td>67.7%</td><td>0.50</td><td>&asymp; 0</td><td>75%</td><td>97.0%</td></tr><tr><td>Divide and conquer</td><td>23.4% / 23.4%</td><td>41.6%</td><td>0.60</td><td>0.09</td><td>50%</td><td>74.2%</td></tr></tbody></table><p class="note">Transpose scans along rows, so consecutive accesses share cache lines. The layer version jumps between distant elements on each ring and loads a value right before using it in a swap, so it has almost no spatial locality and the most load-use stalls. Divide and conquer revisits small sub-blocks, giving the most temporal reuse, and its recursion makes branches harder to predict statically.</p>
+    </section>
 
-      <h2>Hazards and branches</h2>
-      <table class="data-table">
-        <thead>
-          <tr><th></th><th>Loads</th><th>Load-use hazards</th><th>Branches</th><th>Static prediction correct</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Layer</td><td>4,096</td><td>75%</td><td>1,089</td><td>97.0%</td></tr>
-          <tr><td>Divide and conquer</td><td>36,862</td><td>50%</td><td>9,151</td><td>74.2%</td></tr>
-        </tbody>
-      </table>
-      <p>The layer version loads an element and uses it in the very next instruction for a swap, so 75% of its loads cause a load-use hazard. The recursive version does more work between a load and its use, so only half do, even though it runs nine times as many loads. Static branch prediction was right 97% of the time for the layer version, whose branches are simple loop exits, and 74% for the recursive version, whose branches behave differently at each level of recursion.</p>
-
-      <h2>Cache design</h2>
-      <p>I simulated every cache that fits in 64 words, varying the line size from 1 to 64 words and the associativity, and counted the misses from all loads and stores in the three traces.</p>
-      <table class="data-table">
-        <thead>
-          <tr><th></th><th>Best design alone</th><th>Misses</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Transpose</td><td>32-word line, 2-way</td><td>2,328</td></tr>
-          <tr><td>Layer</td><td>16-word line, 4-way</td><td>2,111</td></tr>
-          <tr><td>Divide and conquer</td><td>16-word line, 4-way</td><td>4,845</td></tr>
-        </tbody>
-      </table>
-      <p>Summed across all three programs, a 16-word line with 4-way associativity had the fewest misses, 9,471, so I chose it over the transpose-only optimum. A 64-byte line captures the transpose version's row scans and the recursive version's sub-blocks without wasting bandwidth on half-used lines. With only four lines, 4-way associativity makes the cache fully associative, which avoids conflict misses from the layer version's scattered accesses.</p>
-
-      <!-- To add a figure:
-      <figure>
-        <div class="thumb"><img src="../images/riscv-cache-analysis-fig1.png" alt=""></div>
-        <figcaption><em>Figure 1.</em> Caption</figcaption>
-      </figure>
-      -->
-    </article>
+    <section class="block">
+      <div class="block-head"><span class="n">04</span><h2>Cache design</h2></div>
+      <div class="two"><div><table class="matrix"><thead><tr><th>Program</th><th>Best design alone</th><th>Misses</th></tr></thead><tbody><tr><td>Transpose</td><td>32-word line, 2-way</td><td>2,328</td></tr><tr><td>Layer</td><td>16-word line, 4-way</td><td>2,111</td></tr><tr><td>Divide and conquer</td><td>16-word line, 4-way</td><td>4,845</td></tr><tr><td><b>All three combined</b></td><td><b>16-word line, 4-way</b></td><td><b>9,471</b></td></tr></tbody></table></div><div><div class="decisions n1"><div class="decision"><h3>Why 16-word, 4-way</h3><dl><dt>Line size</dt><dd>64-byte lines capture the transpose row scans and recursive sub-blocks without fetching half-used lines.</dd><dt>Associativity</dt><dd>With only four lines, 4-way makes the cache fully associative, which removes conflict misses from the layer version's scattered accesses.</dd><dt>Trade-off</dt><dd>I optimized total misses across all three programs, accepting a non-optimal cache for transpose alone.</dd></dl></div></div></div></div>
+    </section>
 
     <div class="next-prev">
       <a href="udp-congestion-control.html">← Congestion Control over UDP</a>

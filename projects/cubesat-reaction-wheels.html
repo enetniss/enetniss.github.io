@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CubeSat Reaction Wheels | Elijah Netniss</title>
-  <meta name="description" content="Turning ordinary 2.5-inch hard disk drives into low-cost reaction wheels for a student CubeSat." />
+  <meta name="description" content="Turning ordinary 2.5-inch hard disk drives into low-cost reaction wheels for a student CubeSat in NASA's CubeSat Launch Initiative, from teardown and motor characterization to PWM speed control." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
 </head>
-<body>
+<body class="brief">
 
   <header class="topbar">
     <div class="wrap">
@@ -30,38 +30,36 @@
   <main class="wrap">
     <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
 
-    <section class="project-hero">
-      <h1>CubeSat Reaction Wheels</h1>
-      <img class="project-photo" src="../images/cubesat-reaction-wheels.jpg" alt="A 2.5 inch hard disk drive converted into a reaction wheel: the drive's back face with its circuit board removed and three jumper wires soldered to the spindle motor's flex leads" />
-      <p class="subtitle">Turning ordinary 2.5-inch hard disk drives into low-cost reaction wheels for a student CubeSat.</p>
-      <div class="params">
-        <div><div class="label">Dates</div><div class="value">Oct &ndash; Dec 2024</div></div>
-        <div><div class="label">Team</div><div class="value">UC Davis Space and Satellite Systems, attitude control</div></div>
-        <div><div class="label">Tools</div><div class="value">Multimeter, soldering, STM32, embedded C</div></div>
+    <section class="brief-hero">
+      <div>
+        <h1>CubeSat Reaction Wheels</h1>
+        <p class="summary">Turning ordinary 2.5-inch hard disk drives into low-cost reaction wheels for a student CubeSat in NASA's CubeSat Launch Initiative, from teardown and motor characterization to PWM speed control.</p>
+        <dl class="spec"><div><dt>My role</dt><dd>Led early hard drive testing; wrote the conversion process</dd></div><div><dt>Team</dt><dd>UC Davis Space and Satellite Systems, attitude control</dd></div><div><dt>Date</dt><dd>Oct &ndash; Dec 2024</dd></div><div><dt>Hardware</dt><dd>2.5 in HDD brushless motor, electronic speed controller, STM32 flight computer, photodiode sun sensor</dd></div><div><dt>Tools</dt><dd>Multimeter, soldering, embedded C (IntelliSat)</dd></div></dl>
       </div>
+      <div class="hero-photo"><img src="../images/cubesat-reaction-wheels.jpg" alt="A 2.5 inch hard disk drive converted into a reaction wheel: the drive's back face with its circuit board removed and three jumper wires soldered to the spindle motor's flex leads" /></div>
     </section>
 
-    <article class="writeup">
-      <h2>Why a hard drive</h2>
-      <p>Space and Satellite Systems is a UC Davis student team building a CubeSat under NASA's CubeSat Launch Initiative. A reaction wheel turns a satellite by spinning up a flywheel: speeding the wheel up pushes the satellite the opposite way. The team's experimental payload is a reaction wheel made from a hard disk drive, because a drive's platters are precisely balanced for high speeds and its brushless DC motor is cheap and easy to find.</p>
+    
 
-      <h2>Conversion</h2>
-      <p>I headed early testing of the drives on the attitude control team and wrote the step-by-step conversion process. After removing the label, covers, read/write arm, and the drive's own controller board, the spindle motor's leads are exposed. Its three phase leads all show the same resistance to each other, while the fourth lead, the motor's common point, shows a different value to each of them. I found that lead with a multimeter, marked it as unused, and soldered jumper wires to the three phase leads so an electronic speed controller could drive the motor.</p>
-      <figure>
-        <img src="../images/cubesat-reaction-wheels-test.jpg" alt="Checking the resistance between the hard drive motor's leads with a handheld multimeter" />
-        <figcaption><em>Figure 1.</em> Finding the motor's common lead by measuring the resistance between leads.</figcaption>
-      </figure>
+    <section class="block">
+      <div class="block-head"><span class="n">01</span><h2>Summary</h2></div>
+      <div class="pas"><div><h3>Problem</h3><p>Find a cheap, well-balanced flywheel and motor for a student satellite's experimental reaction wheel.</p></div><div><h3>Approach</h3><p>Converted hard disk drives into motor assemblies, identified the motor's phase leads electrically, and drove them from the flight computer through an electronic speed controller.</p></div><div><h3>Result</h3><p>A documented, repeatable conversion process for the team, and a training CubeSat whose wheel speed follows ambient light.</p></div></div>
+    </section>
 
-      <h2>Control and sensing</h2>
-      <p>The speed controller takes a PWM command from the satellite's flight computer, an STM32-based board running the team's IntelliSat flight software in C. For the team's training CubeSat, the wheel's speed followed the reading from a single photodiode sun sensor, read through an op-amp and the STM32's ADC, so the wheel sped up or slowed down with the surrounding light. I also documented how to set up and flash the sun sensor test.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">02</span><h2>System</h2></div>
+      <div class="chain"><div class="stage"><div class="k">Sense</div><div class="t">Photodiode sun sensor</div><div class="v">Through an op-amp</div></div><div class="stage fw"><div class="k">Compute</div><div class="t">STM32 flight computer</div><div class="v">ADC reading, IntelliSat in C</div></div><div class="stage fw"><div class="k">Command</div><div class="t">PWM</div><div class="v">Duty cycle sets speed</div></div><div class="stage"><div class="k">Drive</div><div class="t">Speed controller</div><div class="v">Timed three-phase drive</div></div><div class="stage"><div class="k">Actuate</div><div class="t">HDD motor + platter</div><div class="v">Reaction torque on the satellite</div></div></div><div class="legend">Solid boxes: hardware. Dashed boxes: firmware.</div>
+    </section>
 
-      <!-- To add a figure:
-      <figure>
-        <div class="thumb"><img src="../images/cubesat-reaction-wheels-fig1.png" alt=""></div>
-        <figcaption><em>Figure 1.</em> Caption</figcaption>
-      </figure>
-      -->
-    </article>
+    <section class="block">
+      <div class="block-head"><span class="n">03</span><h2>Conversion process</h2></div>
+      <div class="two"><div><ol class="lessons"><li><span><b>Strip the drive.</b> Remove the label, covers, read/write arm, and flex circuit to leave the spindle motor and platter.</span></li><li><span><b>Remove the controller board.</b> Expose the motor's four flex leads on the back face.</span></li><li><span><b>Find the common lead.</b> The three phase leads all show the same resistance to each other; the fourth, the motor's center point, reads differently to each. Mark it unused.</span></li><li><span><b>Wire the phases.</b> Solder jumper wires to the three phase leads for the speed controller.</span></li></ol></div><div><figure><img src="../images/cubesat-reaction-wheels-test.jpg" alt="Checking the resistance between the hard drive motor's leads with a handheld multimeter" /><figcaption><em>Figure 1.</em> Identifying the motor's common lead by resistance.</figcaption></figure></div></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="n">04</span><h2>Key design decisions</h2></div>
+      <div class="decisions n3"><div class="decision"><h3>Hard drive as a reaction wheel</h3><dl><dt>Choice</dt><dd>Reuse an HDD's brushless motor and platter instead of a purpose-built wheel.</dd><dt>Why</dt><dd>Platters are precisely balanced for high speed, and the motors are cheap and easy to source.</dd><dt>Trade-off</dt><dd>Not designed for vacuum or launch loads, which is what the team's flight experiment tests.</dd></dl></div><div class="decision"><h3>Identify leads electrically</h3><dl><dt>Choice</dt><dd>Use resistance measurements instead of datasheets.</dd><dt>Why</dt><dd>Drive models vary and rarely document their motors; the measurement works on any three-phase motor with a center point.</dd><dt>Trade-off</dt><dd>Requires care to avoid damaging the thin flex leads.</dd></dl></div><div class="decision"><h3>PWM through a speed controller</h3><dl><dt>Choice</dt><dd>The flight computer sends a PWM command; the controller handles commutation.</dd><dt>Why</dt><dd>Keeps time-critical motor drive off the flight computer.</dd><dt>Trade-off</dt><dd>Speed control is open loop without a tachometer.</dd></dl></div></div>
+    </section>
 
     <div class="next-prev">
       <a href="riscv-cache-analysis.html">← Cache &amp; Pipeline Analysis for Matrix Rotation</a>

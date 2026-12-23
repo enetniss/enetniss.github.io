@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sound-Tracking Robot | Elijah Netniss</title>
-  <meta name="description" content="A robot that finds a speaker playing music and drives to it, built on a two-channel analog microphone board and a TI MSP432 running digital filters and motor control in C." />
+  <meta name="description" content="A two-wheeled robot that hears music, works out which way it's coming from, and drives to the speaker, built from an analog microphone front end and a TI MSP432 running filters and motor control in C." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
 </head>
-<body>
+<body class="brief">
 
   <header class="topbar">
     <div class="wrap">
@@ -30,49 +30,41 @@
   <main class="wrap">
     <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
 
-    <section class="project-hero">
-      <h1>Sound-Tracking Robot</h1>
-      <img class="project-photo" src="../images/sound-tracking-robot.jpg" alt="The sound-tracking robot on a lab bench: a two-wheeled chassis with the MSP432 LaunchPad and the green two-channel microphone board on top, one microphone on a twisted-pair lead" />
-      <p class="subtitle">A robot that finds a speaker playing music and drives to it, built on a two-channel analog microphone board and a TI MSP432 running digital filters and motor control in C.</p>
-      <div class="params">
-        <div><div class="label">Year</div><div class="value">2026</div></div>
-        <div><div class="label">Tools</div><div class="value">TI MSP432, embedded C, op-amps, PCB</div></div>
+    <section class="brief-hero">
+      <div>
+        <h1>Sound-Tracking Robot</h1>
+        <p class="summary">A two-wheeled robot that hears music, works out which way it's coming from, and drives to the speaker, built from an analog microphone front end and a TI MSP432 running filters and motor control in C.</p>
+        <dl class="spec"><div><dt>My role</dt><dd>Design lead and firmware: filters, steering logic, tuning, debugging</dd></div><div><dt>Team</dt><dd>2 people, UC Davis EEC 10</dd></div><div><dt>Date</dt><dd>Spring 2026</dd></div><div><dt>Hardware</dt><dd>TI MSP432, op-amp PCB, electret mics, DRV8838 drivers</dd></div><div><dt>Tools</dt><dd>Embedded C, Code Composer Studio, oscilloscope, DMM</dd></div></dl>
       </div>
+      <div class="hero-photo"><img src="../images/sound-tracking-robot.jpg" alt="The sound-tracking robot on a lab bench: a two-wheeled chassis with the MSP432 LaunchPad and the green two-channel microphone board on top" /></div>
     </section>
 
-    <article class="writeup">
-      <div class="results">
-        <div class="panel"><div class="big">19 s</div><div class="label">Course time</div></div>
-        <div class="panel"><div class="big">40 s</div><div class="label">Time limit</div></div>
-        <div class="panel"><div class="big">10 kHz</div><div class="label">Sample rate per channel</div></div>
-      </div>
+    <div class="outcomes" style="grid-template-columns: repeat(4, 1fr)"><div><div class="num">19 s<small></small></div><div class="what">Course time vs. 40 s limit</div></div><div><div class="num">5<small> / 5</small></div><div class="what">Graded requirements passed</div></div><div><div class="num">1.82 V<small>pp</small></div><div class="what">Mic output at 1 ft vs. 1.0 V spec</div></div><div><div class="num">2 &times; 10 kHz<small></small></div><div class="what">Channels &times; sample rate</div></div></div>
 
-      <h2>Goal</h2>
-      <p>The robot started 1 m from a speaker placed somewhere behind it and had to reach within 2 inches of it in under 40 seconds. Along the way it had to sit still in silence, turn toward the louder side, and spin around when the sound was behind it.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">01</span><h2>Summary</h2></div>
+      <div class="pas"><div><h3>Problem</h3><p>Start 1 m from a speaker hidden somewhere behind the robot and reach it in under 40 s, staying still in silence and turning toward the sound.</p></div><div><h3>Approach</h3><p>Two microphones feed analog gain and filter stages. The MSP432 samples both, filters them in C, compares loudness left vs. right, and steers.</p></div><div><h3>Result</h3><p>Passed every checkoff and reached the speaker in 19 s. Later found and explained a filter design error.</p></div></div>
+    </section>
 
-      <h2>Analog front end</h2>
-      <p>Each channel is an electret microphone biased through 2.2 k&Omega; from 5 V, AC-coupled into an inverting op-amp stage with adjustable gain from 100 to 200, followed by an adjustable RC low-pass filter and a unity-gain buffer. The op-amp runs from a single supply, so its non-inverting input sits at a mid-rail virtual ground. I tested the board stage by stage: power, input, gain, filter, and microphones.</p>
-      <figure>
-        <img src="../images/sound-tracking-robot-pcb.jpg" alt="The assembled two-channel sound-detector PCB with an op-amp in the center, trim potentiometers for gain and filter corner, and two microphones on twisted-pair leads" />
-        <figcaption><em>Figure 1.</em> The assembled two-channel microphone board.</figcaption>
-      </figure>
+    <section class="block">
+      <div class="block-head"><span class="n">02</span><h2>System architecture</h2></div>
+      <div class="chain-row-label">Analog board, one per channel (5 V)</div><div class="chain"><div class="stage"><div class="k">Sense</div><div class="t">Electret mic</div><div class="v">2.2 k&Omega; bias, AC-coupled</div></div><div class="stage"><div class="k">Gain</div><div class="t">Inverting op-amp</div><div class="v">&minus;100 to &minus;200, Vcc/2 virtual ground</div></div><div class="stage"><div class="k">Filter</div><div class="t">RC low-pass + buffer</div><div class="v">Adjustable 158 Hz to 15.9 kHz</div></div></div><div class="chain-row-label">MSP432 firmware (3.3 V)</div><div class="chain"><div class="stage fw"><div class="k">Sample</div><div class="t">14-bit ADC</div><div class="v">10 kHz, 100 ms snapshot</div></div><div class="stage fw"><div class="k">Filter</div><div class="t">IIR high + low pass</div><div class="v">Cascaded first-order</div></div><div class="stage fw"><div class="k">Decide</div><div class="t">Balance + front/back</div><div class="v">&plusmn;0.1 deadband</div></div><div class="stage fw"><div class="k">Drive</div><div class="t">PWM to DRV8838</div><div class="v">75 Hz, two motors</div></div></div><div class="legend">Solid boxes: hardware. Dashed boxes: firmware.</div>
+    </section>
 
-      <h2>Sampling and filtering</h2>
-      <p>The MSP432's 14-bit ADC samples both channels at 10 kHz, 1000 samples each, giving a 100 ms snapshot. In C, a cascaded first-order high-pass and low-pass IIR filter removes the DC bias and out-of-band noise. The buffer is then split into ten 10 ms blocks, and the average of the block peaks gives a loudness for each ear.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">03</span><h2>Requirements and verification</h2></div>
+      <table class="matrix"><thead><tr><th>Requirement</th><th>Spec</th><th>Measured / demonstrated</th><th>Status</th></tr></thead><tbody><tr><td>Stereo recording</td><td>Mic DC 2.5&ndash;3.1 V and matched; &ge; 1.0 Vpp at 1 ft</td><td>1.82 Vpp per channel; channels matched within 0.01 Vpp</td><td><span class="badge pass">Pass</span></td></tr><tr><td>Digital filtering</td><td>Cascaded high- and low-pass; attenuation shown on FFT</td><td>Out-of-band attenuation shown in CCS FFT</td><td><span class="badge pass">Pass</span></td></tr><tr><td>Steering</td><td>Still in silence, turn to louder side, reach source in front 180&deg;; &ge; 8/10 correct</td><td>Demonstrated at checkoff</td><td><span class="badge pass">Pass</span></td></tr><tr><td>Source behind</td><td>Pivot 180&deg; in one motion; &ge; 8/10 correct</td><td>Demonstrated at checkoff</td><td><span class="badge pass">Pass</span></td></tr><tr><td>Speed test</td><td>Reach within 2 in of speaker from 1 m in &le; 40 s</td><td>19 s</td><td><span class="badge pass">Pass</span></td></tr></tbody></table>
+    </section>
 
-      <h2>Steering</h2>
-      <p>The robot steers on a normalized balance, right minus left divided by their average, so overall volume cancels out. Outside a &plusmn;0.1 deadband it turns toward the louder side. Two microphones on one axis can't tell front from back, so when the source is on-axis the robot compares loudness with the previous cycle: a drop of more than 20% after moving means the speaker is behind, and it spins around. The motors run on 75 Hz PWM through two DRV8838 drivers.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">04</span><h2>Key design decisions</h2></div>
+      <div class="decisions n3"><div class="decision"><h3>Steer on normalized balance</h3><dl><dt>Choice</dt><dd>(R &minus; L) / average of L and R</dd><dt>Why</dt><dd>Overall volume cancels, so the same thresholds work near and far from the speaker.</dd><dt>Trade-off</dt><dd>Two mics on one axis can't tell front from back.</dd></dl></div><div class="decision"><h3>Resolve front/back from motion</h3><dl><dt>Choice</dt><dd>If loudness drops more than 20% after moving, the source is behind: spin 180&deg;.</dd><dt>Why</dt><dd>No extra hardware needed.</dd><dt>Trade-off</dt><dd>Quiet passages in a song can cause a false 180&deg;; testing used a steady song.</dd></dl></div><div class="decision"><h3>Filter digitally, sample while stopped</h3><dl><dt>Choice</dt><dd>IIR filters in C; record only when the motors are off.</dd><dt>Why</dt><dd>Corners change in code, not solder, and motor noise stays out of the samples.</dd><dt>Trade-off</dt><dd>The robot pauses to listen before each move.</dd></dl></div></div>
+    </section>
 
-      <h2>Result</h2>
-      <p>The robot passed every checkoff and finished the timed run in 19 seconds against the 40-second limit. Re-deriving the filters afterward, I found the low-pass corner was about 1.9 kHz instead of the 3 kHz I designed for, because the simple RC discretization formula breaks down as the corner approaches half the sample rate.</p>
-
-      <!-- To add a figure:
-      <figure>
-        <div class="thumb"><img src="../images/sound-tracking-robot-fig1.png" alt=""></div>
-        <figcaption><em>Figure 1.</em> Caption</figcaption>
-      </figure>
-      -->
-    </article>
+    <section class="block">
+      <div class="block-head"><span class="n">05</span><h2>What I learned and would change</h2></div>
+      <div class="two fig-left"><div><figure><img src="../images/sound-tracking-robot-pcb.jpg" alt="The assembled two-channel microphone board" /><figcaption><em>Figure 1.</em> The two-channel microphone board, tested stage by stage.</figcaption></figure></div><div><ol class="lessons"><li><span><b>Filter corner was off.</b> The low-pass landed at 1.87 kHz, not the 3 kHz designed, because the simple RC formula breaks down near half the sample rate. Fix: bilinear transform with pre-warping.</span></li><li><span><b>Steer by timing, not loudness.</b> Cross-correlating the two channels gives arrival-time difference, which ignores song dynamics, the root cause of false 180&deg; turns.</span></li><li><span><b>Match the analog levels to the ADC.</b> Bias the audio at 1.65 V for the 3.3 V ADC and add input clamps, instead of idling near 2.5 V.</span></li><li><span><b>Close the loop on turns.</b> Encoders or a gyro so a 180&deg; turn is 180&deg; regardless of battery and floor.</span></li></ol></div></div>
+    </section>
 
     <div class="next-prev">
       <a href="satellite-rf-link.html">← 3.8 GHz RF Link &amp; Satellite Receiver</a>

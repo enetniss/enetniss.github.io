@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Microstrip Patch Antenna & 2-Element Array | Elijah Netniss</title>
-  <meta name="description" content="A 2.5 GHz patch antenna and two-element array on FR-4, taken from simulation through fabrication and measurement." />
+  <meta name="description" content="A 2.5 GHz inset-fed patch antenna and a two-element corporate-fed array on FR-4, taken from hand calculations through HFSS simulation, ADS layout, fabrication, and VNA measurement." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
 </head>
-<body>
+<body class="brief">
 
   <header class="topbar">
     <div class="wrap">
@@ -30,59 +30,43 @@
   <main class="wrap">
     <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
 
-    <section class="project-hero">
-      <h1>Microstrip Patch Antenna &amp; 2&#8209;Element Array</h1>
-      <img class="project-photo" src="../images/patch-antenna.jpg" alt="The fabricated single patch antenna (left) and two-element array (right) on FR-4, each with an SMA connector, next to a ruler" />
-      <p class="subtitle">A 2.5 GHz patch antenna and two-element array on FR-4, taken from simulation through fabrication and measurement.</p>
-      <div class="params">
-        <div><div class="label">Year</div><div class="value">2026</div></div>
-        <div><div class="label">Tools</div><div class="value">Ansys HFSS, Keysight ADS, VNA</div></div>
+    <section class="brief-hero wide">
+      <div class="hero-text">
+        <h1>Microstrip Patch Antenna &amp; 2&#8209;Element Array</h1>
+        <p class="summary">A 2.5 GHz inset-fed patch antenna and a two-element corporate-fed array on FR-4, taken from hand calculations through HFSS simulation, ADS layout, fabrication, and VNA measurement.</p>
+      </div>
+      <div class="hero-row">
+        <div class="hero-photo"><img src="../images/patch-antenna.jpg" alt="The fabricated single patch antenna (left) and two-element array (right) on FR-4, each with an SMA connector, next to a ruler" /></div>
+        <dl class="spec"><div><dt>Scope</dt><dd>Design, simulation, layout, fabrication, and measurement</dd></div><div><dt>Course</dt><dd>EEC 133 Antennas capstone lab, UC Davis</dd></div><div><dt>Date</dt><dd>Fall 2026</dd></div><div><dt>Hardware</dt><dd>FR-4 (&epsilon;<sub>r</sub> 4.5, 1.6 mm), SMA, two-port VNA, TSA800 reference antenna</dd></div><div><dt>Tools</dt><dd>Ansys HFSS, Keysight ADS (Gerber export), VNA, Python</dd></div></dl>
       </div>
     </section>
 
-    <article class="writeup">
-      <div class="results">
-        <div class="panel"><div class="big">2.5 GHz</div><div class="label">Design frequency</div></div>
-        <div class="panel"><div class="big">0.95 dBi</div><div class="label">Single patch gain</div></div>
-        <div class="panel"><div class="big">2.91 dBi</div><div class="label">Array gain</div></div>
-      </div>
+    <div class="outcomes" style="grid-template-columns: repeat(4, 1fr)"><div><div class="num">1.6%<small></small></div><div class="what">Worst resonance error vs. 2.5 GHz target</div></div><div><div class="num">&minus;16 dB<small></small></div><div class="what">Measured match on both boards</div></div><div><div class="num">+2.0 dB<small></small></div><div class="what">Measured gain from adding the second element</div></div><div><div class="num">46&deg;&rarr;30&deg;<small></small></div><div class="what">Measured beamwidth, single to array</div></div></div>
 
-      <h2>Design</h2>
-      <p>I designed and simulated a 2.5 GHz microstrip patch antenna and a two-element array on FR-4, then built both.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">01</span><h2>Summary</h2></div>
+      <div class="pas"><div><h3>Problem</h3><p>Design a patch antenna that resonates at 2.5 GHz with better than &minus;15 dB match, then modify it to improve performance, and prove both designs on real hardware.</p></div><div><h3>Approach</h3><p>Sized the patch and inset feed by hand, tuned in HFSS, then doubled the aperture with a two-element array fed by a T-junction divider. Exported Gerbers through ADS, fabricated both boards, and measured S<sub>11</sub>, patterns, and gain.</p></div><div><h3>Result</h3><p>Both boards resonated within 1.6% of 2.5 GHz with &minus;16 dB match. The array added 2 dB of gain and narrowed the beam, and I traced the frequency shift to the substrate's permittivity.</p></div></div>
+    </section>
 
-      <h2>Simulated vs. measured S<sub>11</sub></h2>
-      <p>After fabrication I measured each board's S<sub>11</sub> on a calibrated two-port VNA and compared it with the HFSS model.</p>
-      <table class="data-table">
-        <thead>
-          <tr><th></th><th colspan="2">Single patch</th><th colspan="2">Two-element array</th></tr>
-          <tr><th></th><th>HFSS</th><th>Measured</th><th>HFSS</th><th>Measured</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Resonance</td><td>2.502 GHz</td><td>2.470 GHz</td><td>2.501 GHz</td><td>2.460 GHz</td></tr>
-          <tr><td>Minimum |S<sub>11</sub>|</td><td>&minus;18.83 dB</td><td>&minus;15.77 dB</td><td>&minus;19.27 dB</td><td>&minus;16.13 dB</td></tr>
-          <tr><td>&minus;10 dB bandwidth</td><td>56.8 MHz</td><td>44.1 MHz</td><td>74.5 MHz</td><td>60.8 MHz</td></tr>
-        </tbody>
-      </table>
-      <figure>
-        <img src="../images/patch-s11-basic.png" alt="Single patch S11 versus frequency: measured minimum of -15.77 dB at 2.470 GHz, HFSS minimum of -18.83 dB at 2.502 GHz" />
-        <figcaption><em>Figure 1.</em> Single patch: measured S<sub>11</sub> (VNA, at boresight) and HFSS simulation.</figcaption>
-      </figure>
-      <figure>
-        <img src="../images/patch-s11-array.png" alt="Two-element array S11 versus frequency: measured minimum of -16.13 dB at 2.460 GHz, HFSS minimum of -19.27 dB at 2.501 GHz" />
-        <figcaption><em>Figure 2.</em> Two-element array: measured S<sub>11</sub> (VNA, at boresight) and HFSS simulation.</figcaption>
-      </figure>
-      <p>Both boards resonated 1&ndash;2% below the 2.5 GHz target: 32 MHz low for the single patch and 41 MHz low for the array. Because both shifted by about the same amount, the likely cause is the fabricated FR-4 having a slightly higher permittivity (about 4.6) than the 4.5 used in simulation. The measured &minus;10 dB bandwidths were about 20% narrower than simulated, consistent with the shallower measured match.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">02</span><h2>Design flow</h2></div>
+      <div class="chain-row-label">Design</div><div class="chain"><div class="stage"><div class="k">Calculate</div><div class="t">Hand design</div><div class="v">W 36.18 mm, L 27.93 mm, inset 10.29 mm, 3.01 mm feed</div></div><div class="stage"><div class="k">Simulate</div><div class="t">HFSS tuning</div><div class="v">Copper + SMA pad modeled; L 27.64 mm, inset 9.8 mm</div></div><div class="stage"><div class="k">Modify</div><div class="t">2-element array</div><div class="v">0.6&lambda; spacing, 50 &Omega; to 2&times;100 &Omega; T-junction</div></div></div><div class="chain-row-label">Build and test</div><div class="chain"><div class="stage fw"><div class="k">Layout</div><div class="t">ADS export</div><div class="v">Top, via, and bottom layers to Gerber</div></div><div class="stage fw"><div class="k">Fabricate</div><div class="t">FR-4 boards</div><div class="v">Single patch and array</div></div><div class="stage fw"><div class="k">Measure</div><div class="t">VNA + patterns</div><div class="v">S<sub>11</sub>, H-plane pattern, Friis gain</div></div></div><div class="legend">Solid boxes: design. Dashed boxes: fabrication and test.</div>
+    </section>
 
-      <h2>Gain</h2>
-      <p>I measured gain with the VNA by placing each antenna 44 inches from a TSA800 reference antenna with a known gain of 8.8 dBi and solving the Friis transmission equation. The single patch measured 0.95 dBi and the array 2.91 dBi, an improvement of about 2 dB against the 3 dB HFSS predicted. HFSS gave 2.82 and 5.83 dBi at boresight. Most of the loss is in the FR-4 substrate, which held the simulated radiation efficiency to 44% for the single patch and 49% for the array.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">03</span><h2>Simulated vs. measured</h2></div>
+      <table class="matrix"><thead><tr><th></th><th>Single: HFSS</th><th>Single: measured</th><th>Array: HFSS</th><th>Array: measured</th></tr></thead><tbody><tr><td>Resonance</td><td>2.502 GHz</td><td>2.470 GHz</td><td>2.501 GHz</td><td>2.460 GHz</td></tr><tr><td>Minimum |S<sub>11</sub>|</td><td>&minus;18.83 dB</td><td>&minus;15.77 dB</td><td>&minus;19.27 dB</td><td>&minus;16.13 dB</td></tr><tr><td>&minus;10 dB bandwidth</td><td>56.8 MHz</td><td>44.1 MHz</td><td>74.5 MHz</td><td>60.8 MHz</td></tr><tr><td>Gain at boresight</td><td>2.82 dBi</td><td>0.95 dBi</td><td>5.83 dBi</td><td>2.91 dBi</td></tr><tr><td>Half-power beamwidth</td><td>87&deg;</td><td>46&deg;</td><td>44&deg;</td><td>30&deg;</td></tr></tbody></table><div class="figs"><figure><img src="../images/patch-s11-basic.png" alt="Single patch S11 versus frequency: measured minimum of -15.77 dB at 2.470 GHz, HFSS minimum of -18.83 dB at 2.502 GHz" /><figcaption><em>Figure 1.</em> Single patch S<sub>11</sub>, measured vs. HFSS.</figcaption></figure><figure><img src="../images/patch-s11-array.png" alt="Two-element array S11 versus frequency: measured minimum of -16.13 dB at 2.460 GHz, HFSS minimum of -19.27 dB at 2.501 GHz" /><figcaption><em>Figure 2.</em> Two-element array S<sub>11</sub>, measured vs. HFSS.</figcaption></figure></div><p class="note">Both boards shifted down by about the same amount, which points to the fabricated FR-4 having a permittivity near 4.6 rather than the 4.5 in the model. The array shifted slightly more because its branch lines and T-junction depend on etching accuracy. Gain was measured with the Friis equation against a TSA800 reference (8.8 dBi) at 44 in; HFSS put most of the loss in the FR-4, with 44% and 49% radiation efficiency.</p>
+    </section>
 
-      <!-- To add a figure:
-      <figure>
-        <div class="thumb"><img src="../images/patch-antenna-fig1.png" alt=""></div>
-        <figcaption><em>Figure 1.</em> Caption</figcaption>
-      </figure>
-      -->
-    </article>
+    <section class="block">
+      <div class="block-head"><span class="n">04</span><h2>Key design decisions</h2></div>
+      <div class="decisions n3"><div class="decision"><h3>Inset feed for matching</h3><dl><dt>Choice</dt><dd>Cut a 9.8 mm inset into the patch instead of adding a quarter-wave transformer.</dd><dt>Why</dt><dd>Easier to tune in simulation, more tolerant of fabrication error, and less feed-line loss.</dd><dt>Trade-off</dt><dd>Inset depth and patch length interact, so both had to be retuned together.</dd></dl></div><div class="decision"><h3>Corporate-fed array at 0.6&lambda;</h3><dl><dt>Choice</dt><dd>Two inset-fed patches 72 mm apart, fed by a 50 &Omega; stem splitting into two 100 &Omega; branches.</dd><dt>Why</dt><dd>Doubling the aperture targets +3 dB. Array-factor theory predicted nulls at &plusmn;56.4&deg;, and HFSS put them at &plusmn;57&deg;.</dd><dt>Trade-off</dt><dd>The feed network adds etch-sensitive features, so the array shifted more than the single patch.</dd></dl></div><div class="decision"><h3>Tune with the real geometry</h3><dl><dt>Choice</dt><dd>Simulated copper conductors and the SMA pad, not ideal PEC.</dd><dt>Why</dt><dd>The hand-calculated length resonated at 2.474 GHz in HFSS; modeling the real parts closed the gap before fabrication.</dd><dt>Trade-off</dt><dd>The model still assumed the nominal substrate permittivity.</dd></dl></div></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="n">05</span><h2>What I would change</h2></div>
+      <ol class="lessons"><li><span><b>Characterize the substrate first.</b> A quick resonator test of the FR-4 batch would have caught the higher permittivity and let me pre-shift the design.</span></li><li><span><b>Use a lower-loss laminate.</b> FR-4 held the simulated efficiency below 50%. A Rogers-class substrate would raise gain without changing the design flow.</span></li><li><span><b>Design the feed network with tolerance in mind.</b> Wider branch lines or a simulated etch-tolerance sweep would reduce the array's extra frequency shift.</span></li></ol>
+    </section>
 
     <div class="next-prev">
       <span></span>

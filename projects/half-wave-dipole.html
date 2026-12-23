@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Half-Wave Dipole Antenna | Elijah Netniss</title>
-  <meta name="description" content="A 1.5 GHz half-wave dipole, designed in HFSS, then built on an FR-4 board with a balun and SMA connector and measured on a VNA." />
+  <meta name="description" content="A 1.5 GHz half-wave dipole designed in HFSS, built with copper-wire arms on an FR-4 balun board, and characterized for match, pattern, and polarization on a VNA." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
 </head>
-<body>
+<body class="brief">
 
   <header class="topbar">
     <div class="wrap">
@@ -30,56 +30,43 @@
   <main class="wrap">
     <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
 
-    <section class="project-hero">
-      <h1>Half-Wave Dipole Antenna</h1>
-      <img class="project-photo" src="../images/half-wave-dipole.jpg" alt="The built half-wave dipole: copper wire arms soldered to a small FR-4 board with a balun and an SMA connector" />
-      <p class="subtitle">A 1.5 GHz half-wave dipole, designed in HFSS, then built on an FR-4 board with a balun and SMA connector and measured on a VNA.</p>
-      <div class="params">
-        <div><div class="label">Year</div><div class="value">2026</div></div>
-        <div><div class="label">Tools</div><div class="value">Ansys HFSS, VNA, balun</div></div>
+    <section class="brief-hero wide">
+      <div class="hero-text">
+        <h1>Half-Wave Dipole Antenna</h1>
+        <p class="summary">A 1.5 GHz half-wave dipole designed in HFSS, built with copper-wire arms on an FR-4 balun board, and characterized for match, pattern, and polarization on a VNA.</p>
+      </div>
+      <div class="hero-row">
+        <div class="hero-photo"><img src="../images/half-wave-dipole.jpg" alt="The built half-wave dipole: copper wire arms soldered to a small FR-4 board with a balun and an SMA connector" /></div>
+        <dl class="spec"><div><dt>Scope</dt><dd>Design, simulation, build, and measurement</dd></div><div><dt>Course</dt><dd>EEC 133 Antennas lab, UC Davis</dd></div><div><dt>Date</dt><dd>Fall 2026</dd></div><div><dt>Hardware</dt><dd>Copper-wire arms, FR-4 balun board, SMA, two-port VNA</dd></div><div><dt>Tools</dt><dd>Ansys HFSS, VNA, Python</dd></div></dl>
       </div>
     </section>
 
-    <article class="writeup">
-      <div class="results">
-        <div class="panel"><div class="big">1.500 GHz</div><div class="label">HFSS resonance</div></div>
-        <div class="panel"><div class="big">1.717 GHz</div><div class="label">Measured resonance</div></div>
-        <div class="panel"><div class="big">17 dB</div><div class="label">Cross-polarization drop</div></div>
-      </div>
+    <div class="outcomes" style="grid-template-columns: repeat(4, 1fr)"><div><div class="num">&minus;17 dB<small></small></div><div class="what">Measured match at resonance</div></div><div><div class="num">17 dB<small></small></div><div class="what">Cross-polarization isolation</div></div><div><div class="num">99.8%<small></small></div><div class="what">Simulated radiation efficiency</div></div><div><div class="num">14.5%<small></small></div><div class="what">Resonance shift, root-caused</div></div></div>
 
-      <h2>Design</h2>
-      <p>Hand calculations gave a half-wave length of 100 mm at 1.5 GHz for 0.5 mm radius copper arms. In HFSS that length resonated at 1.380 GHz because of the dipole's inductive input reactance, so I shortened it to 92 mm (0.46&lambda;). The final model resonated at 1.500 GHz with S<sub>11</sub> = &minus;15.0 dB, a &minus;10 dB bandwidth of 137 MHz, 2.08 dBi directivity, and 99.8% radiation efficiency.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">01</span><h2>Summary</h2></div>
+      <div class="pas"><div><h3>Problem</h3><p>Design a dipole for 1.5 GHz, account for the feed board's effect on electrical length, then measure how the real antenna compares to the model.</p></div><div><h3>Approach</h3><p>Corrected the textbook half-wave length for the dipole's reactance in HFSS, compensated the arm length for the board traces, and measured S<sub>11</sub>, the E-plane pattern, and polarization.</p></div><div><h3>Result</h3><p>The dipole matched to &minus;17 dB with a clean broadside pattern and 17 dB of cross-polarization isolation. Resonance landed 14.5% high, and I traced it to the feed board and connector that the model left out.</p></div></div>
+    </section>
 
-      <h2>Fabrication</h2>
-      <p>The built dipole has copper wire arms soldered to an FR-4 board with a balun and an SMA connector. Waves travel slower on the board traces (&epsilon;<sub>eff</sub> = 3.2), so 20 mm of trace counts as about 36 mm of electrical length. I cut each arm to 28.1 mm to keep the total electrical length at 92 mm.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">02</span><h2>Design flow</h2></div>
+      <div class="chain"><div class="stage"><div class="k">Calculate</div><div class="t">&lambda;/2 at 1.5 GHz</div><div class="v">100 mm with 0.5 mm radius arms</div></div><div class="stage"><div class="k">Simulate</div><div class="t">Found reactance</div><div class="v">100 mm resonated at 1.380 GHz</div></div><div class="stage"><div class="k">Tune</div><div class="t">Shortened to 0.46&lambda;</div><div class="v">92 mm: 1.500 GHz, &minus;15 dB, 2.08 dBi</div></div><div class="stage"><div class="k">Compensate</div><div class="t">Board traces</div><div class="v">&epsilon;<sub>eff</sub> 3.2: 20 mm trace &asymp; 36 mm electrical</div></div><div class="stage fw"><div class="k">Measure</div><div class="t">VNA</div><div class="v">S<sub>11</sub>, E-plane pattern, polarization</div></div></div>
+    </section>
 
-      <h2>Simulated vs. measured S<sub>11</sub></h2>
-      <table class="data-table">
-        <thead>
-          <tr><th></th><th>HFSS</th><th>Measured</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Resonance</td><td>1.500 GHz</td><td>1.717 GHz</td></tr>
-          <tr><td>Minimum |S<sub>11</sub>|</td><td>&minus;15.02 dB</td><td>&minus;17.06 dB</td></tr>
-          <tr><td>|S<sub>11</sub>| at 1.5 GHz</td><td>&minus;15.02 dB</td><td>&minus;4.61 dB</td></tr>
-        </tbody>
-      </table>
-      <figure>
-        <img src="../images/dipole-s11.png" alt="Measured dipole S11 from 0.5 to 5.5 GHz: main resonance of -17.06 dB at 1.717 GHz, second resonance near 4.4 GHz, and -4.61 dB at the 1.5 GHz design frequency" />
-        <figcaption><em>Figure 1.</em> Measured S<sub>11</sub> of the built dipole (VNA, referenced to 50 &Omega;).</figcaption>
-      </figure>
-      <p>The built dipole resonated at 1.717 GHz, 14.5% above the design frequency, and a second resonance appeared near 4.4 GHz. The antenna was electrically shorter than modeled: the FR-4 traces added less electrical length than the assumed &epsilon;<sub>eff</sub> predicted, and the balun and SMA connector were not part of the HFSS model.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">03</span><h2>Simulated vs. measured</h2></div>
+      <div class="two"><div><table class="matrix"><thead><tr><th></th><th>HFSS</th><th>Measured</th></tr></thead><tbody><tr><td>Resonance</td><td>1.500 GHz</td><td>1.717 GHz</td></tr><tr><td>Minimum |S<sub>11</sub>|</td><td>&minus;15.0 dB</td><td>&minus;17.1 dB</td></tr><tr><td>|S<sub>11</sub>| at 1.5 GHz</td><td>&minus;15.0 dB</td><td>&minus;4.6 dB</td></tr><tr><td>Pattern</td><td>Broadside, deep axial nulls</td><td>Broadside, nulls only &minus;10 dB</td></tr><tr><td>Cross-polarization drop</td><td></td><td>17 dB</td></tr></tbody></table><p class="note">The built antenna was electrically shorter than modeled. The board traces added less length than the assumed &epsilon;<sub>eff</sub>, and the balun and SMA connector were not in the HFSS model. Shallow nulls along the axis point to an imperfectly balanced feed.</p></div><div><figure><img src="../images/dipole-s11.png" alt="Measured dipole S11 from 0.5 to 5.5 GHz: main resonance of -17.06 dB at 1.717 GHz, second resonance near 4.4 GHz, and -4.61 dB at the 1.5 GHz design frequency" /><figcaption><em>Figure 1.</em> Measured S<sub>11</sub>, with a second resonance near 4.4 GHz.</figcaption></figure></div></div>
+    </section>
 
-      <h2>Pattern and polarization</h2>
-      <p>The measured E-plane pattern at 1.72 GHz shows the broadside lobe of a half-wave dipole, though the nulls along the dipole axis only reach about &minus;10 dB, likely from an imperfectly balanced feed. Rotating the transmit antenna by 90&deg; dropped |S<sub>12</sub>| by about 17 dB at resonance, the expected polarization mismatch between two linearly polarized antennas. From the Friis equation, the effective gain was &minus;4.6 dBi at 1.717 GHz.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">04</span><h2>Key design decisions</h2></div>
+      <div class="decisions n3"><div class="decision"><h3>Shorten for reactance</h3><dl><dt>Choice</dt><dd>Cut the dipole from 0.5&lambda; to 0.46&lambda;.</dd><dt>Why</dt><dd>A true half-wave dipole is slightly inductive, so its resonance sits below the target.</dd><dt>Trade-off</dt><dd>Slightly lower radiation resistance than an ideal half-wave.</dd></dl></div><div class="decision"><h3>Compensate for the feed board</h3><dl><dt>Choice</dt><dd>Trimmed each wire arm to 28.1 mm so wire plus trace totaled 92 mm electrically.</dd><dt>Why</dt><dd>Signals travel slower on FR-4 traces, so the board counts as extra antenna length.</dd><dt>Trade-off</dt><dd>Depends on an estimate of the trace's effective permittivity.</dd></dl></div><div class="decision"><h3>Feed through a balun</h3><dl><dt>Choice</dt><dd>Drove the balanced dipole from unbalanced coax through the board's balun.</dd><dt>Why</dt><dd>Keeps current off the cable shield so the coax doesn't radiate and skew the pattern.</dd><dt>Trade-off</dt><dd>Any residual imbalance shows up as shallow pattern nulls, as measured.</dd></dl></div></div>
+    </section>
 
-      <!-- To add a figure:
-      <figure>
-        <div class="thumb"><img src="../images/half-wave-dipole-fig1.png" alt=""></div>
-        <figcaption><em>Figure 1.</em> Caption</figcaption>
-      </figure>
-      -->
-    </article>
+    <section class="block">
+      <div class="block-head"><span class="n">05</span><h2>What I would change</h2></div>
+      <ol class="lessons"><li><span><b>Model the whole antenna.</b> Include the balun, traces, and SMA connector in HFSS so the simulated resonance reflects the real structure.</span></li><li><span><b>Measure the trace length effect.</b> A quick VNA measurement of the bare board would replace the &epsilon;<sub>eff</sub> estimate with data.</span></li><li><span><b>Check feed balance.</b> Measuring common-mode current on the cable would confirm whether the shallow nulls come from the balun.</span></li></ol>
+    </section>
 
     <div class="next-prev">
       <a href="patch-antenna.html">← Microstrip Patch Antenna &amp; 2&#8209;Element Array</a>

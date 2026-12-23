@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3.8 GHz RF Link & Satellite Receiver | Elijah Netniss</title>
-  <meta name="description" content="A complete AM and FM communication link at 3.8 GHz, from modulation through a free-space horn link, a low-noise amplifier, and a satellite TV receiver." />
+  <meta name="description" content="A complete communication link at 3.8 GHz: AM and FM modulation, a free-space horn link, a low-noise amplifier, a downconverting satellite receiver, and a live satellite downlink, with a stage-by-stage power budget." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
 </head>
-<body>
+<body class="brief">
 
   <header class="topbar">
     <div class="wrap">
@@ -30,56 +30,41 @@
   <main class="wrap">
     <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
 
-    <section class="project-hero">
-      <h1>3.8 GHz RF Link &amp; Satellite Receiver</h1>
-      <img class="project-photo" src="../images/satellite-dish.jpg" alt="The rooftop satellite TV receiving dish with its feed horn and low-noise amplifier at the focus" />
-      <p class="subtitle">A complete AM and FM communication link at 3.8 GHz, from modulation through a free-space horn link, a low-noise amplifier, and a satellite TV receiver.</p>
-      <div class="params">
-        <div><div class="label">Year</div><div class="value">2026</div></div>
-        <div><div class="label">Tools</div><div class="value">Spectrum analyzer, oscilloscope, horn antennas, satellite receiver</div></div>
+    <section class="brief-hero">
+      <div>
+        <h1>3.8 GHz RF Link &amp; Satellite Receiver</h1>
+        <p class="summary">A complete communication link at 3.8 GHz: AM and FM modulation, a free-space horn link, a low-noise amplifier, a downconverting satellite receiver, and a live satellite downlink, with a stage-by-stage power budget.</p>
+        <dl class="spec"><div><dt>Scope</dt><dd>RF link build, power budget, and analysis</dd></div><div><dt>Course</dt><dd>EEC 132A RF and Microwaves lab, UC Davis</dd></div><div><dt>Date</dt><dd>Fall 2026</dd></div><div><dt>Hardware</dt><dd>HP 8350B sweep oscillator, HP 3314A function generator, brass horns, Avantek LNA, Drake ESR 324 receiver, HP 8566B spectrum analyzer</dd></div><div><dt>Skills</dt><dd>Modulation, link budgets, receiver architecture</dd></div></dl>
       </div>
+      <div class="hero-photo"><img src="../images/satellite-dish.jpg" alt="The rooftop satellite TV receiving dish with its feed horn and low-noise amplifier at the focus" /></div>
     </section>
 
-    <article class="writeup">
-      <div class="results">
-        <div class="panel"><div class="big">29.6 dB</div><div class="label">Free-space link loss</div></div>
-        <div class="panel"><div class="big">33.5 dB</div><div class="label">Estimated LNA gain</div></div>
-        <div class="panel"><div class="big">1 MHz</div><div class="label">Tone recovered after demodulation</div></div>
-      </div>
+    <div class="outcomes" style="grid-template-columns: repeat(4, 1fr)"><div><div class="num">29.6 dB<small></small></div><div class="what">Measured link loss vs. 52.3 dB isotropic</div></div><div><div class="num">33.5 dB<small></small></div><div class="what">LNA gain from the power budget</div></div><div><div class="num">1 MHz<small></small></div><div class="what">Tone recovered end to end, no distortion</div></div><div><div class="num">6 dB<small></small></div><div class="what">Live satellite downlink above noise</div></div></div>
 
-      <h2>Modulation</h2>
-      <p>I modulated a 3.8 GHz carrier with tones from a function generator and compared AM and FM on a spectrum analyzer. AM showed the carrier with one sideband on each side at &plusmn;f<sub>m</sub>. FM spread its energy across several sidebands whose heights follow Bessel functions, and at a small modulation index it looked the same as AM on the analyzer.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">01</span><h2>Summary</h2></div>
+      <div class="pas"><div><h3>Problem</h3><p>Send a signal through every stage of a real RF link and account for the power at each one.</p></div><div><h3>Approach</h3><p>Modulated a 3.8 GHz carrier, radiated it between horns, received it through the dish's feed and LNA, downconverted and demodulated it, and closed a power budget from oscillator to analyzer.</p></div><div><h3>Result</h3><p>The 1 MHz tone came back clean after the full chain, the budget closed to the measured level, and the dish pulled in a live satellite channel.</p></div></div>
+    </section>
 
-      <h2>Link budget</h2>
-      <p>The FM signal was radiated between two horns 8&ndash;9 ft apart, then received by the dish's waveguide feed and low-noise amplifier (LNA), split by a 3 dB coupler, and measured on the spectrum analyzer.</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>Stage</th><th>Gain / loss</th><th>Level</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Sweep oscillator output</td><td></td><td>+9 dBm</td></tr>
-          <tr><td>20 dB pad</td><td>&minus;20 dB</td><td>&minus;11 dBm</td></tr>
-          <tr><td>Free-space path, including horn gains</td><td>&minus;29.6 dB</td><td>&minus;40.6 dBm</td></tr>
-          <tr><td>LNA</td><td>+33.5 dB</td><td>&minus;7.1 dBm</td></tr>
-          <tr><td>Coupler, through port</td><td>&minus;0.2 dB</td><td>&minus;7.3 dBm</td></tr>
-          <tr><td>Variable attenuator</td><td>&minus;10 dB</td><td>&minus;17.3 dBm (measured)</td></tr>
-        </tbody>
-      </table>
-      <p>The horn link lost 29.6 dB, compared with 52.3 dB for isotropic antennas over the same distance, because the horns concentrate their power in one direction.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">02</span><h2>Signal chain</h2></div>
+      <div class="chain-row-label">Transmit</div><div class="chain"><div class="stage"><div class="k">Message</div><div class="t">Function generator</div><div class="v">100 kHz&ndash;4 MHz tones</div></div><div class="stage"><div class="k">Carrier</div><div class="t">Sweep oscillator</div><div class="v">3.8 GHz, AM or FM</div></div><div class="stage"><div class="k">Radiate</div><div class="t">20 dB pad + Tx horn</div><div class="v">8&ndash;9 ft free-space path</div></div></div><div class="chain-row-label">Receive</div><div class="chain"><div class="stage"><div class="k">Front end</div><div class="t">Waveguide feed + LNA</div><div class="v">Gain first, lowest noise</div></div><div class="stage"><div class="k">Split</div><div class="t">3 dB coupler</div><div class="v">Monitor port to analyzer</div></div><div class="stage"><div class="k">Downconvert</div><div class="t">Drake receiver</div><div class="v">70 MHz IF, FM demodulation</div></div><div class="stage fw"><div class="k">Measure</div><div class="t">Spectrum analyzer</div><div class="v">Recovered baseband</div></div></div>
+    </section>
 
-      <h2>Demodulation</h2>
-      <p>The receiver downconverted the signal to a 70 MHz intermediate frequency and demodulated it. Its video output showed the original 1 MHz tone at &minus;47.2 dBm as a single clean peak with no visible harmonics, after the signal had been modulated, radiated, amplified, downconverted, and demodulated.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">03</span><h2>Power budget</h2></div>
+      <table class="matrix"><thead><tr><th>Stage</th><th>Gain / loss</th><th>Running level</th></tr></thead><tbody><tr><td>Sweep oscillator output</td><td></td><td>+9 dBm</td></tr><tr><td>20 dB pad</td><td>&minus;20 dB</td><td>&minus;11 dBm</td></tr><tr><td>Free-space path, including horn gains</td><td>&minus;29.6 dB</td><td>&minus;40.6 dBm</td></tr><tr><td>Avantek LNA</td><td>+33.5 dB</td><td>&minus;7.1 dBm</td></tr><tr><td>3 dB coupler, through port</td><td>&minus;0.2 dB</td><td>&minus;7.3 dBm</td></tr><tr><td>Variable attenuator</td><td>&minus;10 dB</td><td>&minus;17.3 dBm (measured)</td></tr></tbody></table>
+    </section>
 
-      <h2>Satellite downlink</h2>
-      <p>Pointing the rooftop dish at a live satellite showed a channel about 10 MHz wide, only 6 dB above the noise floor. A signal that weak is why the receiver needs a large dish and a low-noise amplifier at the front of the chain.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">04</span><h2>Analysis</h2></div>
+      <div class="decisions n3"><div class="decision"><h3>AM vs. FM spectra</h3><dl><dt>Observed</dt><dd>AM: carrier plus one sideband on each side. FM: many sidebands with Bessel-function heights.</dd><dt>Insight</dt><dd>At small modulation index, FM looks identical to AM on a spectrum analyzer, because the analyzer shows magnitude only and hides the sidebands' phase.</dd></dl></div><div class="decision"><h3>Why the LNA comes first</h3><dl><dt>Principle</dt><dd>In a cascade, the first stage's noise dominates; later stages are divided by the gain ahead of them.</dd><dt>Result</dt><dd>Putting 33.5 dB of low-noise gain at the feed is what makes a signal 6 dB above the noise floor usable.</dd></dl></div><div class="decision"><h3>Directional antennas</h3><dl><dt>Measured</dt><dd>The horn link lost 29.6 dB over 8&ndash;9 ft.</dd><dt>Comparison</dt><dd>Isotropic antennas would lose 52.3 dB, so the two horns supplied about 23 dB of combined gain.</dd></dl></div></div>
+    </section>
 
-      <!-- To add a figure:
-      <figure>
-        <div class="thumb"><img src="../images/satellite-rf-link-fig1.png" alt=""></div>
-        <figcaption><em>Figure 1.</em> Caption</figcaption>
-      </figure>
-      -->
-    </article>
+    <section class="block">
+      <div class="block-head"><span class="n">05</span><h2>Troubleshooting</h2></div>
+      <ol class="lessons"><li><span><b>Carrier 22.8 dB below expected.</b> Cable and connectors explain only a few dB. The level matched an oscillator set to about &minus;20 dBm, pointing to the source setting rather than the hardware.</span></li><li><span><b>No 3 dB drop through the coupler.</b> The horn link is very sensitive to angle and spacing; a small change in alignment between measurements outweighed the coupler's split.</span></li></ol>
+    </section>
 
     <div class="next-prev">
       <a href="x-band-plane-waves.html">← Plane Waves &amp; Polarization at X&#8209;Band</a>

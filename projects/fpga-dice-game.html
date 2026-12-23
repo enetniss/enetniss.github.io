@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dice Game State Machine on FPGA | Elijah Netniss</title>
-  <meta name="description" content="A dice game called 23, built as a one-hot Moore state machine in Quartus schematic capture and run on an FPGA board with switches, buttons, LEDs, and seven-segment displays." />
+  <meta name="description" content="A dice game called 23, built as a one-hot Moore state machine with an adder datapath and a decimal score display, designed in Quartus schematic capture and run on an FPGA board." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
 </head>
-<body>
+<body class="brief">
 
   <header class="topbar">
     <div class="wrap">
@@ -30,57 +30,48 @@
   <main class="wrap">
     <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
 
-    <section class="project-hero">
-      <h1>Dice Game State Machine on FPGA</h1>
-      <!-- Photo: save it as images/fpga-dice-game.jpg and replace this comment with <img class="project-photo" src="../images/fpga-dice-game.jpg" alt="Describe the photo" /> -->
-      <p class="subtitle">A dice game called 23, built as a one-hot Moore state machine in Quartus schematic capture and run on an FPGA board with switches, buttons, LEDs, and seven-segment displays.</p>
-      <div class="params">
-        <div><div class="label">Year</div><div class="value">2025</div></div>
-        <div><div class="label">Tools</div><div class="value">Intel Quartus Prime, FPGA board, digital logic</div></div>
+    <section class="brief-hero no-photo">
+      <div>
+        <h1>Dice Game State Machine on FPGA</h1>
+        <p class="summary">A dice game called 23, built as a one-hot Moore state machine with an adder datapath and a decimal score display, designed in Quartus schematic capture and run on an FPGA board.</p>
       </div>
+      <dl class="spec"><div><dt>My role</dt><dd>Co-designer: state machine, datapath, and display logic</dd></div><div><dt>Team</dt><dd>2 people, UC Davis EEC 18 Digital Systems</dd></div><div><dt>Date</dt><dd>Spring 2025</dd></div><div><dt>Hardware</dt><dd>FPGA board: 50 MHz clock, push buttons, switches, LEDs, seven-segment displays</dd></div><div><dt>Tools</dt><dd>Intel Quartus Prime schematic capture, 74-series library parts</dd></div></dl>
     </section>
 
-    <article class="writeup">
-      <div class="results">
-        <div class="panel"><div class="big">9</div><div class="label">States, one-hot encoded</div></div>
-        <div class="panel"><div class="big">50 MHz</div><div class="label">System clock</div></div>
-        <div class="panel"><div class="big">0&ndash;28</div><div class="label">Score range in 5 bits</div></div>
-      </div>
+    <div class="outcomes" style="grid-template-columns: repeat(3, 1fr)"><div><div class="num">9<small></small></div><div class="what">States, one-hot Moore machine</div></div><div><div class="num">50 MHz<small></small></div><div class="what">Single synchronous clock</div></div><div><div class="num">2-digit<small></small></div><div class="what">Decimal score display (extra credit)</div></div></div>
 
-      <h2>The game</h2>
-      <p>The goal is to score exactly 23 points in as few rolls as possible. After each roll the player chooses whether to add the die to their score, except a six, which is added automatically. Going over 23 or reaching nine turns loses. A lab partner and I designed, built, and debugged it together.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">01</span><h2>Summary</h2></div>
+      <div class="pas"><div><h3>Problem</h3><p>Score exactly 23 in as few rolls as possible. Each roll can be accepted or rejected, sixes are added automatically, and going over 23 or reaching nine turns loses.</p></div><div><h3>Approach</h3><p>Designed the control as a nine-state Moore machine with one-hot encoding, and built the datapath from counters, adders, multiplexers, and flip-flops in Quartus schematic capture.</p></div><div><h3>Result</h3><p>A working game on the board that shows the die, score, turn count, and win or lose state, with debounced inputs and the score in decimal for extra credit.</p></div></div>
+    </section>
 
-      <h2>State machine</h2>
-      <p>The final design is a nine-state Moore machine. We chose one-hot encoding, one flip-flop per state, because it let us write each next-state equation by inspection with no Karnaugh maps, and because tying each state to an LED showed exactly where the machine was while debugging. FPGAs have flip-flops to spare, so the extra state bits cost nothing.</p>
-      <table class="data-table text">
-        <thead>
-          <tr><th>State</th><th>What it does</th><th>Next state</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Reset</td><td>Clears the score and turn count</td><td>Ready</td></tr>
-          <tr><td>Ready</td><td>Waits for the roll button</td><td>Rolling</td></tr>
-          <tr><td>Rolling</td><td>Die spins while the button is held</td><td>Rolled</td></tr>
-          <tr><td>Rolled</td><td>Latches the die and checks for a six</td><td>Add or Decide</td></tr>
-          <tr><td>Decide</td><td>Waits for accept or reject</td><td>Add or Ready</td></tr>
-          <tr><td>Add</td><td>Adds the die to the score once</td><td>Check Score</td></tr>
-          <tr><td>Check Score</td><td>Compares against 23 and nine turns</td><td>Win, Lose, or Ready</td></tr>
-          <tr><td>Win / Lose</td><td>Shows the result</td><td>Reset</td></tr>
-        </tbody>
-      </table>
+    <section class="block">
+      <div class="block-head"><span class="n">02</span><h2>Architecture</h2></div>
+      <div class="chain"><div class="stage"><div class="k">Inputs</div><div class="t">Buttons + switches</div><div class="v">Roll, reset, accept, reject; debounced, level-to-pulse</div></div><div class="stage"><div class="k">Control</div><div class="t">9-state FSM</div><div class="v">One-hot, next-state logic by inspection</div></div><div class="stage"><div class="k">Datapath</div><div class="t">Die, score, turns</div><div class="v">Fast counter, 7483 adders, mux-gated register, 74163</div></div><div class="stage"><div class="k">Check</div><div class="t">Win / lose logic</div><div class="v">Score = 23, score &gt; 23, or nine turns</div></div><div class="stage fw"><div class="k">Output</div><div class="t">Displays + LEDs</div><div class="v">Binary to decimal, 7447 decoders</div></div></div>
+    </section>
 
-      <h2>Datapath</h2>
-      <p>The die is a counter clocked at 50 MHz that cycles through 2, 1, 6, 3, 5, 4. Releasing the button freezes it on an effectively random value. Two 7483 adders add the 3-bit die to the 5-bit score, which never needs to exceed 28 (22 plus a six). At first the adders kept adding on every clock cycle. We fixed that with a 2:1 multiplexer on each score bit, selected by the Add state, so the new sum is loaded for exactly one cycle. A 74163 counter behind a level-to-pulse converter counts turns once per button press, and the switches are debounced. If accept and reject are both on, reject wins.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">03</span><h2>State machine</h2></div>
+      <div class="two"><div><table class="matrix text"><thead><tr><th>State</th><th>What it does</th><th>Next state</th></tr></thead><tbody><tr><td>Reset</td><td>Clears the score and turn count</td><td>Ready</td></tr><tr><td>Ready</td><td>Waits for the roll button</td><td>Rolling</td></tr><tr><td>Rolling</td><td>Die spins while the button is held</td><td>Rolled</td></tr><tr><td>Rolled</td><td>Latches the die and checks for a six</td><td>Add or Decide</td></tr><tr><td>Decide</td><td>Waits for accept or reject</td><td>Add or Ready</td></tr><tr><td>Add</td><td>Adds the die to the score once</td><td>Check Score</td></tr><tr><td>Check Score</td><td>Compares against 23 and nine turns</td><td>Win, Lose, or Ready</td></tr><tr><td>Win / Lose</td><td>Shows the result</td><td>Reset</td></tr></tbody></table></div><div><div class="label sub">Next-state equations</div><pre class="eqs">Q0+ = R(Q0 + Q7 + Q8)
+Q1+ = Q0&middot;R' + Q4&middot;A
+Q2+ = Q1&middot;L
+Q3+ = Q2&middot;L'
+Q4+ = Q3&middot;D'
+Q5+ = Q3&middot;D + Q4&middot;J
+Q6+ = Q5
+Q7+ = Q6&middot;E
+Q8+ = Q6&middot;(G + T)</pre><p class="note">R reset, L roll button held, D die is a six, A reject, J accept, E score is 23, G score over 23, T nine turns. With one-hot encoding each equation reads straight off the state diagram, with no Karnaugh maps.</p></div></div>
+    </section>
 
-      <h2>Display</h2>
-      <p>For extra credit, the score shows in decimal on two seven-segment digits. We designed binary-to-ones and binary-to-tens converters from five-variable Karnaugh maps and fed them into 7447 decoders. The turn count, die value, and win and lose states also appear on the displays, with extra LEDs for rolling and for waiting on a decision.</p>
+    <section class="block">
+      <div class="block-head"><span class="n">04</span><h2>Key design decisions</h2></div>
+      <div class="decisions n4"><div class="decision"><h3>One-hot encoding</h3><dl><dt>Choice</dt><dd>One flip-flop per state.</dd><dt>Why</dt><dd>Next-state logic by inspection, fewer gates, and every state can drive an LED, which made debugging visual.</dd><dt>Trade-off</dt><dd>More flip-flops, which an FPGA has to spare.</dd></dl></div><div class="decision"><h3>Mux-gated score register</h3><dl><dt>Choice</dt><dd>A 2:1 multiplexer on each score bit, selected only in the Add state.</dd><dt>Why</dt><dd>The adders were adding on every clock cycle; gating the load adds the die exactly once.</dd><dt>Trade-off</dt><dd>Extra multiplexers on all five bits.</dd></dl></div><div class="decision"><h3>Level-to-pulse inputs</h3><dl><dt>Choice</dt><dd>Turned each button press into a single-cycle pulse before the 74163 turn counter.</dd><dt>Why</dt><dd>At 50 MHz, one press lasts millions of cycles and would count many turns.</dd><dt>Trade-off</dt><dd>One extra cycle of latency per press.</dd></dl></div><div class="decision"><h3>Reject wins ties</h3><dl><dt>Choice</dt><dd>The Add transition requires accept and not reject.</dd><dt>Why</dt><dd>Guarantees a defined next state if both switches are on.</dd><dt>Trade-off</dt><dd>None in practice.</dd></dl></div></div>
+    </section>
 
-      <!-- To add a figure:
-      <figure>
-        <div class="thumb"><img src="../images/fpga-dice-game-fig1.png" alt=""></div>
-        <figcaption><em>Figure 1.</em> Caption</figcaption>
-      </figure>
-      -->
-    </article>
+    <section class="block">
+      <div class="block-head"><span class="n">05</span><h2>Display logic and what I would add</h2></div>
+      <div class="two"><div><p class="note">The score lives in a 5-bit register, and it never exceeds 28 (22 plus a six). To show it in decimal, we derived ones-digit and tens-digit converters from five-variable Karnaugh maps and fed them into 7447 seven-segment decoders. The die value, turn count, and win and lose states also drive displays, with extra LEDs for rolling and waiting on a decision.</p></div><div><ol class="lessons"><li><span><b>Undo a roll.</b> Subtract the last accepted die with two's-complement addition, so a player can change their mind before the next roll.</span></li><li><span><b>Keep the state LEDs.</b> Mapping each one-hot state to an LED found bugs in minutes; I'd design that in from the start on any state machine.</span></li></ol></div></div>
+    </section>
 
     <div class="next-prev">
       <a href="sound-tracking-robot.html">← Sound-Tracking Robot</a>
