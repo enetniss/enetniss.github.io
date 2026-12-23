@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
-  <link rel="stylesheet" href="../style.css?v=20261223b" />
+  <link rel="stylesheet" href="../style.css?v=20261223c" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
 </head>
 <body class="brief">
@@ -30,15 +30,11 @@
   <main class="wrap">
     <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
 
-    <section class="brief-hero wide">
-      <div class="hero-text">
-        <h1>Microstrip Patch Antenna &amp; 2&#8209;Element Array</h1>
-        <p class="summary">A 2.5 GHz inset-fed patch antenna and a two-element corporate-fed array on FR-4, taken from hand calculations through HFSS simulation, ADS layout, fabrication, and VNA measurement.</p>
-      </div>
-      <div class="hero-row">
-        <div class="hero-photo"><img src="../images/patch-antenna.jpg" alt="The fabricated single patch antenna (left) and two-element array (right) on FR-4, each with an SMA connector, next to a ruler" /></div>
-        <dl class="spec"><div><dt>Scope</dt><dd>Design, simulation, layout, fabrication, and measurement</dd></div><div><dt>Course</dt><dd>EEC 133 Antennas capstone lab, UC Davis</dd></div><div><dt>Date</dt><dd>Fall 2026</dd></div><div><dt>Hardware</dt><dd>FR-4 (&epsilon;<sub>r</sub> 4.5, 1.6 mm), SMA, two-port VNA, TSA800 reference antenna</dd></div><div><dt>Tools</dt><dd>Ansys HFSS, Keysight ADS (Gerber export), VNA, Python</dd></div></dl>
-      </div>
+    <section class="brief-hero">
+      <h1>Microstrip Patch Antenna &amp; 2&#8209;Element Array</h1>
+      <p class="summary">A 2.5 GHz inset-fed patch antenna and a two-element corporate-fed array on FR-4, taken from hand calculations through HFSS simulation, ADS layout, fabrication, and VNA measurement.</p>
+      <div class="hero-photo"><img src="../images/patch-antenna.jpg" alt="The fabricated single patch antenna (left) and two-element array (right) on FR-4, each with an SMA connector, next to a ruler" /></div>
+      <dl class="spec"><div><dt>Scope</dt><dd>Design, simulation, layout, fabrication, and measurement</dd></div><div><dt>Course</dt><dd>EEC 133 Antennas capstone lab, UC Davis</dd></div><div><dt>Date</dt><dd>Fall 2026</dd></div><div><dt>Hardware</dt><dd>FR-4 (&epsilon;<sub>r</sub> 4.5, 1.6 mm), SMA, two-port VNA, TSA800 reference antenna</dd></div><div><dt>Tools</dt><dd>Ansys HFSS, Keysight ADS (Gerber export), VNA, Python</dd></div></dl>
     </section>
 
     <div class="outcomes" style="grid-template-columns: repeat(4, 1fr)"><div><div class="num">1.6%<small></small></div><div class="what">Worst resonance error vs. 2.5 GHz target</div></div><div><div class="num">&minus;16 dB<small></small></div><div class="what">Measured match on both boards</div></div><div><div class="num">+2.0 dB<small></small></div><div class="what">Measured gain from adding the second element</div></div><div><div class="num">46&deg;&rarr;30&deg;<small></small></div><div class="what">Measured beamwidth, single to array</div></div></div>
