@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plane Waves & Polarization at X-Band | Elijah Netniss</title>
+  <meta name="description" content="Horn-to-horn measurements from 8 to 12 GHz in an anechoic chamber: Friis power transfer, polarization loss, RF absorbers, and standing waves." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Elijah Netniss</a>
+      <nav class="nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../resume.pdf">Résumé</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
+
+    <section class="project-hero">
+      <h1>Plane Waves &amp; Polarization at X&#8209;Band</h1>
+      <img class="project-photo" src="../images/x-band-chamber.jpg" alt="Inside the anechoic chamber: pyramidal absorber on the walls and floor, a test antenna on its mount in front, and the receiving antenna at the far end" />
+      <p class="subtitle">Horn-to-horn measurements from 8 to 12 GHz in an anechoic chamber: Friis power transfer, polarization loss, RF absorbers, and standing waves.</p>
+      <div class="params">
+        <div><div class="label">Year</div><div class="value">2026</div></div>
+        <div><div class="label">Tools</div><div class="value">X-band horns, sweep oscillator, spectrum analyzer</div></div>
+      </div>
+    </section>
+
+    <article class="writeup">
+      <div class="results">
+        <div class="panel"><div class="big">&ge;44 dB</div><div class="label">Pyramidal absorber attenuation</div></div>
+        <div class="panel"><div class="big">~20 dB</div><div class="label">Cross-polarization drop</div></div>
+        <div class="panel"><div class="big">12.5 mm</div><div class="label">Peak spacing at 12 GHz (&lambda;/2 = 12.49 mm)</div></div>
+      </div>
+
+      <h2>Setup</h2>
+      <p>Two X-band standard gain horns faced each other about 8.5 ft apart in an open-top anechoic chamber. An HP 8350B sweep oscillator and amplifier drove the transmit horn, and an HP 8563E spectrum analyzer read the received power. With a 16.3 cm aperture diagonal, the far-field distance 2D<sup>2</sup>/&lambda; was 1.42 m at 8 GHz and 2.13 m at 12 GHz, so the link was in the far field across the band.</p>
+
+      <h2>Power transfer and absorbers</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th></th><th>8 GHz</th><th>10 GHz</th><th>12 GHz</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Transmit power</td><td>21.0 dBm</td><td>17.6 dBm</td><td>19.6 dBm</td></tr>
+          <tr><td>Received power</td><td>&minus;41.0 dBm</td><td>&minus;41.0 dBm</td><td>&minus;41.5 dBm</td></tr>
+          <tr><td>Free-space path loss</td><td>58.8 dB</td><td>60.7 dB</td><td>62.3 dB</td></tr>
+        </tbody>
+      </table>
+      <p>Solving the Friis equation gave horn gains near 0 dBi, well below the roughly 20 dBi expected from the aperture. The received power jumped whenever the receive cable was moved, which pointed to a damaged cable or connector on the receive side.</p>
+      <p>Placing absorber in the path at 8 GHz showed how much shape matters. Flat foam cut the signal by 14 dB. Pyramidal absorber brought it to the &minus;85.5 dBm noise floor, at least 44 dB down, because the tapered pyramids ease the wave from free-space impedance into the lossy material instead of reflecting it.</p>
+
+      <h2>Polarization</h2>
+      <p>I rotated the transmit horn in 10&deg; steps from &minus;90&deg; to +90&deg;. Starting co-polarized, the received power followed the cos<sup>2</sup>&theta; shape and fell 30&ndash;40 dB at &plusmn;90&deg;. Starting cross-polarized, the received power at 0&deg; sat about 20 dB below the co-polarized level at all three frequencies. With a circularly polarized spiral antenna as the receiver, the power varied by less than 5 dB over a full 180&deg; rotation.</p>
+
+      <h2>Standing waves</h2>
+      <p>Reflecting the beam off a metal sheet and stepping the receive horn in 2.5 mm increments produced a standing wave. The spacing between peaks shrank with frequency as theory predicts. The best peak pairs were 17.5, 15.0, and 12.5 mm at 8, 10, and 12 GHz, against &lambda;/2 values of 18.74, 14.99, and 12.49 mm. The nulls were not perfect because the horn faced the sheet and picked up the reflected wave more strongly than the incident one.</p>
+
+      <!-- To add a figure:
+      <figure>
+        <div class="thumb"><img src="../images/x-band-plane-waves-fig1.png" alt=""></div>
+        <figcaption><em>Figure 1.</em> Caption</figcaption>
+      </figure>
+      -->
+    </article>
+
+    <div class="next-prev">
+      <a href="loop-antenna.html">← One-Wavelength Loop Antenna</a>
+      <a href="satellite-rf-link.html">3.8 GHz RF Link &amp; Satellite Receiver →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="label">© 2026 Elijah Netniss</span>
+      <div class="links">
+        <a href="../resume.pdf">Résumé</a>
+        <a href="https://www.linkedin.com/in/elijah-netniss/">LinkedIn</a>
+        <a href="https://github.com/enetniss">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

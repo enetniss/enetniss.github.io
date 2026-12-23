@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.8 GHz RF Link & Satellite Receiver | Elijah Netniss</title>
+  <meta name="description" content="A complete AM and FM communication link at 3.8 GHz, from modulation through a free-space horn link, a low-noise amplifier, and a satellite TV receiver." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232b2118'/><circle cx='16' cy='16' r='13' fill='none' stroke='%232b2118' stroke-width='2' opacity='.5'/></svg>" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Elijah Netniss</a>
+      <nav class="nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../resume.pdf">Résumé</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumbs"><a href="../index.html#projects">← All projects</a></div>
+
+    <section class="project-hero">
+      <h1>3.8 GHz RF Link &amp; Satellite Receiver</h1>
+      <img class="project-photo" src="../images/satellite-dish.jpg" alt="The rooftop satellite TV receiving dish with its feed horn and low-noise amplifier at the focus" />
+      <p class="subtitle">A complete AM and FM communication link at 3.8 GHz, from modulation through a free-space horn link, a low-noise amplifier, and a satellite TV receiver.</p>
+      <div class="params">
+        <div><div class="label">Year</div><div class="value">2026</div></div>
+        <div><div class="label">Tools</div><div class="value">Spectrum analyzer, oscilloscope, horn antennas, satellite receiver</div></div>
+      </div>
+    </section>
+
+    <article class="writeup">
+      <div class="results">
+        <div class="panel"><div class="big">29.6 dB</div><div class="label">Free-space link loss</div></div>
+        <div class="panel"><div class="big">33.5 dB</div><div class="label">Estimated LNA gain</div></div>
+        <div class="panel"><div class="big">1 MHz</div><div class="label">Tone recovered after demodulation</div></div>
+      </div>
+
+      <h2>Modulation</h2>
+      <p>I modulated a 3.8 GHz carrier with tones from a function generator and compared AM and FM on a spectrum analyzer. AM showed the carrier with one sideband on each side at &plusmn;f<sub>m</sub>. FM spread its energy across several sidebands whose heights follow Bessel functions, and at a small modulation index it looked the same as AM on the analyzer.</p>
+
+      <h2>Link budget</h2>
+      <p>The FM signal was radiated between two horns 8&ndash;9 ft apart, then received by the dish's waveguide feed and low-noise amplifier (LNA), split by a 3 dB coupler, and measured on the spectrum analyzer.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Stage</th><th>Gain / loss</th><th>Level</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sweep oscillator output</td><td></td><td>+9 dBm</td></tr>
+          <tr><td>20 dB pad</td><td>&minus;20 dB</td><td>&minus;11 dBm</td></tr>
+          <tr><td>Free-space path, including horn gains</td><td>&minus;29.6 dB</td><td>&minus;40.6 dBm</td></tr>
+          <tr><td>LNA</td><td>+33.5 dB</td><td>&minus;7.1 dBm</td></tr>
+          <tr><td>Coupler, through port</td><td>&minus;0.2 dB</td><td>&minus;7.3 dBm</td></tr>
+          <tr><td>Variable attenuator</td><td>&minus;10 dB</td><td>&minus;17.3 dBm (measured)</td></tr>
+        </tbody>
+      </table>
+      <p>The horn link lost 29.6 dB, compared with 52.3 dB for isotropic antennas over the same distance, because the horns concentrate their power in one direction.</p>
+
+      <h2>Demodulation</h2>
+      <p>The receiver downconverted the signal to a 70 MHz intermediate frequency and demodulated it. Its video output showed the original 1 MHz tone at &minus;47.2 dBm as a single clean peak with no visible harmonics, after the signal had been modulated, radiated, amplified, downconverted, and demodulated.</p>
+
+      <h2>Satellite downlink</h2>
+      <p>Pointing the rooftop dish at a live satellite showed a channel about 10 MHz wide, only 6 dB above the noise floor. A signal that weak is why the receiver needs a large dish and a low-noise amplifier at the front of the chain.</p>
+
+      <!-- To add a figure:
+      <figure>
+        <div class="thumb"><img src="../images/satellite-rf-link-fig1.png" alt=""></div>
+        <figcaption><em>Figure 1.</em> Caption</figcaption>
+      </figure>
+      -->
+    </article>
+
+    <div class="next-prev">
+      <a href="x-band-plane-waves.html">← Plane Waves &amp; Polarization at X&#8209;Band</a>
+      <a href="sound-tracking-robot.html">Sound-Tracking Robot →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="label">© 2026 Elijah Netniss</span>
+      <div class="links">
+        <a href="../resume.pdf">Résumé</a>
+        <a href="https://www.linkedin.com/in/elijah-netniss/">LinkedIn</a>
+        <a href="https://github.com/enetniss">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

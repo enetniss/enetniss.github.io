@@ -24,6 +24,7 @@
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#about">About</a>
+        <a href="#contact">Contact</a>
         <a href="resume.pdf">Résumé</a>
       </nav>
     </div>
@@ -42,7 +43,7 @@
       </p>
       <div class="btns">
         <a class="btn primary" href="resume.pdf">Résumé</a>
-        <a class="btn" href="https://www.linkedin.com/in/elijah-netniss/">LinkedIn</a>
+        <a class="btn" href="#contact">Contact Me</a>
         <a class="btn" href="https://github.com/enetniss">GitHub</a>
       </div>
       </div>
@@ -64,44 +65,58 @@
           </a>
         </li>
         <li>
-          <a href="projects/dipole-loop-antennas.html">
-            <h3>Dipole &amp; Loop Antennas</h3>
-            <p>A 1.5 GHz dipole with balun and a one-wavelength loop, fabricated and characterized.</p>
+          <a href="projects/half-wave-dipole.html">
+            <h3>Half-Wave Dipole Antenna</h3>
+            <p>A 1.5 GHz dipole designed in HFSS, built with a balun on FR-4, and measured on a VNA.</p>
             <div class="tags"><span class="tag">Ansys HFSS</span><span class="tag">VNA</span><span class="tag">Balun</span></div>
           </a>
         </li>
         <li>
-          <a href="projects/rf-link-budgets.html">
-            <h3>Anechoic Chamber &amp; RF Link Budgets</h3>
-            <p>Horn-to-horn link budgets at 3.8 GHz and X-band, verified against Friis in an anechoic chamber.</p>
-            <div class="tags"><span class="tag">Horn antennas</span><span class="tag">Spectrum analyzer</span></div>
+          <a href="projects/loop-antenna.html">
+            <h3>One-Wavelength Loop Antenna</h3>
+            <p>A copper-wire loop designed in HFSS for 2.5 GHz with its pattern maximum on the loop axis, built and measured on a VNA.</p>
+            <div class="tags"><span class="tag">Ansys HFSS</span><span class="tag">VNA</span></div>
+          </a>
+        </li>
+        <li>
+          <a href="projects/x-band-plane-waves.html">
+            <h3>Plane Waves &amp; Polarization at X&#8209;Band</h3>
+            <p>Horn-to-horn measurements from 8 to 12 GHz in an anechoic chamber: power transfer, polarization, absorbers, and standing waves.</p>
+            <div class="tags"><span class="tag">Horn antennas</span><span class="tag">Spectrum analyzer</span><span class="tag">Anechoic chamber</span></div>
+          </a>
+        </li>
+        <li>
+          <a href="projects/satellite-rf-link.html">
+            <h3>3.8 GHz RF Link &amp; Satellite Receiver</h3>
+            <p>An AM and FM link from modulation through a horn link, an LNA, and a satellite TV receiver, with a full power budget.</p>
+            <div class="tags"><span class="tag">Spectrum analyzer</span><span class="tag">Link budget</span><span class="tag">LNA</span></div>
           </a>
         </li>
         <li>
           <a href="projects/sound-tracking-robot.html">
             <h3>Sound-Tracking Robot</h3>
             <p>Analog front end, digital filtering, and PWM motor control. Finished the course in 19 s against a 40 s limit.</p>
-            <div class="tags"><span class="tag">Analog circuits</span><span class="tag">PCB</span><span class="tag">Embedded C</span></div>
+            <div class="tags"><span class="tag">TI MSP432</span><span class="tag">Embedded C</span><span class="tag">Op-amps</span></div>
           </a>
         </li>
         <li>
           <a href="projects/fpga-dice-game.html">
             <h3>Dice Game State Machine on FPGA</h3>
-            <p>A nine-state Moore machine with an adder, seven-segment display drivers, and debounced inputs.</p>
+            <p>A dice game built as a nine-state one-hot Moore machine, with an adder datapath and a decimal score display.</p>
             <div class="tags"><span class="tag">Quartus Prime</span><span class="tag">Digital logic</span></div>
           </a>
         </li>
         <li>
           <a href="projects/udp-congestion-control.html">
             <h3>Congestion Control over UDP</h3>
-            <p>Reliable UDP transport with a delay-based congestion controller: 64% lower delay than TCP Reno.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Wireshark</span><span class="tag">Docker</span></div>
+            <p>Reliable transport and a delay-based congestion controller on UDP, scoring 55% higher than TCP Reno.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Docker</span><span class="tag">Networking</span></div>
           </a>
         </li>
         <li>
           <a href="projects/riscv-cache-analysis.html">
             <h3>Cache &amp; Pipeline Analysis for Matrix Rotation</h3>
-            <p>RISC-V trace analysis of three algorithms and a full sweep of cache designs within a 64-word budget.</p>
+            <p>Instruction mix, locality, hazards, and branch prediction for three matrix rotations, and the best cache within a 64-word budget.</p>
             <div class="tags"><span class="tag">RISC-V</span><span class="tag">Computer architecture</span><span class="tag">Cache simulation</span></div>
           </a>
         </li>
@@ -185,10 +200,22 @@
           designing and simulating in HFSS and ADS, then building the hardware and measuring
           it on a VNA and in an anechoic chamber.
         </p>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+      </div>
+      <div class="about">
         <p>
-          The best way to reach me is a message on
-          <a href="https://www.linkedin.com/in/elijah-netniss/">LinkedIn</a>.
+          Feel free to reach out on LinkedIn... I don't have my email or phone
+          number posted here, so that's the best place to find me.
         </p>
+        <div class="btns">
+          <a class="btn primary" href="https://www.linkedin.com/in/elijah-netniss/">Message me on LinkedIn</a>
+        </div>
       </div>
     </section>
 

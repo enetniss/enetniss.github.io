@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Congestion Control over UDP | Elijah Netniss</title>
-  <meta name="description" content="Reliable transport over UDP with a delay-based congestion controller." />
+  <meta name="description" content="A team project building reliable transport and five congestion controllers on UDP, from stop-and-wait to a custom delay-based protocol, tested on an emulated network that changes every second." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
@@ -21,6 +21,7 @@
         <a href="../index.html#experience">Experience</a>
         <a href="../index.html#skills">Skills</a>
         <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
         <a href="../resume.pdf">Résumé</a>
       </nav>
     </div>
@@ -32,20 +33,49 @@
     <section class="project-hero">
       <h1>Congestion Control over UDP</h1>
       <!-- Photo: save it as images/udp-congestion-control.jpg and replace this comment with <img class="project-photo" src="../images/udp-congestion-control.jpg" alt="Describe the photo" /> -->
-      <p class="subtitle">Reliable transport over UDP with a delay-based congestion controller.</p>
+      <p class="subtitle">A team project building reliable transport and five congestion controllers on UDP, from stop-and-wait to a custom delay-based protocol, tested on an emulated network that changes every second.</p>
       <div class="params">
         <div><div class="label">Year</div><div class="value">2025</div></div>
-        <div><div class="label">Tools</div><div class="value">Python, Wireshark, Docker</div></div>
+        <div><div class="label">Tools</div><div class="value">Python, Docker, Linux traffic control</div></div>
       </div>
     </section>
 
     <article class="writeup">
       <div class="results">
-        <div class="panel"><div class="big">64%</div><div class="label">Lower delay than TCP Reno</div></div>
+        <div class="panel"><div class="big">+55%</div><div class="label">Score vs. TCP Reno</div></div>
+        <div class="panel"><div class="big">64%</div><div class="label">Lower delay than Reno</div></div>
+        <div class="panel"><div class="big">36%</div><div class="label">Lower jitter than Reno</div></div>
       </div>
 
-      <h2>Overview</h2>
-      <p>I built reliable transport on top of UDP with a delay-based congestion controller. Compared with TCP Reno, it cut delay by 64%.</p>
+      <h2>The problem</h2>
+      <p>UDP has no reliability or rate control, so my team of three built both: byte-offset sequence numbers, retransmission, and a congestion window driven by cumulative ACKs. We wrote five senders (stop-and-wait, a fixed sliding window, TCP Tahoe, TCP Reno, and our own protocol) and ran each one ten times, sending a 20 MB file over a Docker-emulated link whose bandwidth, delay, and random loss were redrawn every second.</p>
+
+      <h2>Reading the testbed</h2>
+      <p>Two observations shaped the design. First, the emulated router queue held 20,000 to 50,000 packets, tens of seconds of buffering, so it never overflowed. Every loss was random, which means loss carried no information about congestion and broke the core assumption behind Tahoe and Reno.</p>
+      <p>Second, the score was throughput/2000 + 15/jitter + 35/delay. Taking its partial derivatives at our operating point, one millisecond less jitter was worth more points than 8 Mb/s more throughput, more than the link could even carry. Jitter made up about 91% of our score, so the real goal was a small, steady window.</p>
+
+      <h2>Our protocol</h2>
+      <p>We built a TCP Vegas-style controller that uses round-trip time instead of loss as its congestion signal. It compares the current smoothed RTT with a baseline RTT (the 10th percentile of the last 50 samples) to estimate how many of its own packets are sitting in the queue, and adjusts the window to keep that number between small thresholds. An RFC 6298 adaptive timeout, light pacing, and a window floor that keeps loss recovery on fast retransmit rounded it out. It averaged about 10 packets in flight.</p>
+
+      <h2>Results</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th></th><th>Throughput</th><th>Avg delay</th><th>Avg jitter</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TCP Tahoe</td><td>63.1 KB/s</td><td>0.167 s</td><td>9.44 ms</td><td>1860</td></tr>
+          <tr><td>TCP Reno</td><td>77.7 KB/s</td><td>0.412 s</td><td>8.20 ms</td><td>2044</td></tr>
+          <tr><td>Custom</td><td>70.3 KB/s</td><td>0.147 s</td><td>5.24 ms</td><td>3162</td></tr>
+        </tbody>
+      </table>
+      <figure>
+        <img src="../images/udp-results.png" alt="Bar charts of throughput, average delay, and average jitter for TCP Tahoe, TCP Reno, and the custom protocol, with error bars: the custom protocol has the lowest delay and jitter and throughput between Tahoe and Reno" />
+        <figcaption><em>Figure 1.</em> Mean of 10 runs per protocol, with error bars of one standard deviation.</figcaption>
+      </figure>
+      <p>Against Reno, our protocol cut delay by 64% and jitter by 36% for about 10% less throughput, and its score was 55% higher. Against Tahoe, it had lower delay and jitter, about 11% more throughput, and a 70% higher score. The score, delay, and jitter differences were all statistically significant over 10 runs. Our protocol was also the most consistent run to run, while Reno's delay swung widely because its window was set by the random loss rate instead of the network's capacity.</p>
+
+      <h2>What I'd change</h2>
+      <p>A single lost packet could trigger several fast retransmits and window cuts, because the duplicate-ACK counter reset after each retransmit. I would fix that with a recovery point, make window decisions once per round trip instead of on every ACK, and log the window and RTT samples so every result is backed by a trace.</p>
 
       <!-- To add a figure:
       <figure>

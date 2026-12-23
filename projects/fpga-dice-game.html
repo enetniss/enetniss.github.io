@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dice Game State Machine on FPGA | Elijah Netniss</title>
-  <meta name="description" content="A nine-state Moore machine with an adder, seven-segment display drivers, and debounced inputs." />
+  <meta name="description" content="A dice game called 23, built as a one-hot Moore state machine in Quartus schematic capture and run on an FPGA board with switches, buttons, LEDs, and seven-segment displays." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
@@ -21,6 +21,7 @@
         <a href="../index.html#experience">Experience</a>
         <a href="../index.html#skills">Skills</a>
         <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
         <a href="../resume.pdf">Résumé</a>
       </nav>
     </div>
@@ -31,17 +32,47 @@
 
     <section class="project-hero">
       <h1>Dice Game State Machine on FPGA</h1>
-      <!-- Photo: save it as images/fpga-dice-game.jpg and replace this comment with <img class="project-photo" src="../images/fpga-dice-game.jpg" alt="Describe the photo" /> -->
-      <p class="subtitle">A nine-state Moore machine with an adder, seven-segment display drivers, and debounced inputs.</p>
+      <img class="project-photo" src="../images/fpga-dice-game.jpg" alt="Hand-drawn preliminary state diagram for the dice game, with states for reset, ready to roll, turn counter, roll die, check for 6, accept or reject, add numbers, and the win and lose checks" />
+      <p class="subtitle">A dice game called 23, built as a one-hot Moore state machine in Quartus schematic capture and run on an FPGA board with switches, buttons, LEDs, and seven-segment displays.</p>
       <div class="params">
         <div><div class="label">Year</div><div class="value">2025</div></div>
-        <div><div class="label">Tools</div><div class="value">Intel Quartus Prime, ModelSim</div></div>
+        <div><div class="label">Tools</div><div class="value">Intel Quartus Prime, FPGA board, digital logic</div></div>
       </div>
     </section>
 
     <article class="writeup">
-      <h2>Overview</h2>
-      <p>I implemented a dice game on an FPGA as a nine-state Moore state machine, with an adder, seven-segment display drivers, and debounced inputs.</p>
+      <div class="results">
+        <div class="panel"><div class="big">9</div><div class="label">States, one-hot encoded</div></div>
+        <div class="panel"><div class="big">50 MHz</div><div class="label">System clock</div></div>
+        <div class="panel"><div class="big">0&ndash;28</div><div class="label">Score range in 5 bits</div></div>
+      </div>
+
+      <h2>The game</h2>
+      <p>The goal is to score exactly 23 points in as few rolls as possible. After each roll the player chooses whether to add the die to their score, except a six, which is added automatically. Going over 23 or reaching nine turns loses. A lab partner and I designed, built, and debugged it together, and the photo above is our first state diagram from the pre-lab.</p>
+
+      <h2>State machine</h2>
+      <p>The final design is a nine-state Moore machine. We chose one-hot encoding, one flip-flop per state, because it let us write each next-state equation by inspection with no Karnaugh maps, and because tying each state to an LED showed exactly where the machine was while debugging. FPGAs have flip-flops to spare, so the extra state bits cost nothing.</p>
+      <table class="data-table text">
+        <thead>
+          <tr><th>State</th><th>What it does</th><th>Next state</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Reset</td><td>Clears the score and turn count</td><td>Ready</td></tr>
+          <tr><td>Ready</td><td>Waits for the roll button</td><td>Rolling</td></tr>
+          <tr><td>Rolling</td><td>Die spins while the button is held</td><td>Rolled</td></tr>
+          <tr><td>Rolled</td><td>Latches the die and checks for a six</td><td>Add or Decide</td></tr>
+          <tr><td>Decide</td><td>Waits for accept or reject</td><td>Add or Ready</td></tr>
+          <tr><td>Add</td><td>Adds the die to the score once</td><td>Check Score</td></tr>
+          <tr><td>Check Score</td><td>Compares against 23 and nine turns</td><td>Win, Lose, or Ready</td></tr>
+          <tr><td>Win / Lose</td><td>Shows the result</td><td>Reset</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Datapath</h2>
+      <p>The die is a counter clocked at 50 MHz that cycles through 2, 1, 6, 3, 5, 4. Releasing the button freezes it on an effectively random value. Two 7483 adders add the 3-bit die to the 5-bit score, which never needs to exceed 28 (22 plus a six). At first the adders kept adding on every clock cycle. We fixed that with a 2:1 multiplexer on each score bit, selected by the Add state, so the new sum is loaded for exactly one cycle. A 74163 counter behind a level-to-pulse converter counts turns once per button press, and the switches are debounced. If accept and reject are both on, reject wins.</p>
+
+      <h2>Display</h2>
+      <p>For extra credit, the score shows in decimal on two seven-segment digits. We designed binary-to-ones and binary-to-tens converters from five-variable Karnaugh maps and fed them into 7447 decoders. The turn count, die value, and win and lose states also appear on the displays, with extra LEDs for rolling and for waiting on a decision.</p>
 
       <!-- To add a figure:
       <figure>

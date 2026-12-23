@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sound-Tracking Robot | Elijah Netniss</title>
-  <meta name="description" content="A robot that follows sound, built on an analog amplifier and filter board with digital filtering and PWM motor control in embedded C." />
+  <meta name="description" content="A robot that finds a speaker playing music and drives to it, built on a two-channel analog microphone board and a TI MSP432 running digital filters and motor control in C." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" />
@@ -21,6 +21,7 @@
         <a href="../index.html#experience">Experience</a>
         <a href="../index.html#skills">Skills</a>
         <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
         <a href="../resume.pdf">Résumé</a>
       </nav>
     </div>
@@ -31,11 +32,11 @@
 
     <section class="project-hero">
       <h1>Sound-Tracking Robot</h1>
-      <!-- Photo: save it as images/sound-tracking-robot.jpg and replace this comment with <img class="project-photo" src="../images/sound-tracking-robot.jpg" alt="Describe the photo" /> -->
-      <p class="subtitle">A robot that follows sound, built on an analog amplifier and filter board with digital filtering and PWM motor control in embedded C.</p>
+      <img class="project-photo" src="../images/sound-tracking-robot.jpg" alt="The sound-tracking robot on a lab bench: a two-wheeled chassis with the MSP432 LaunchPad and the green two-channel microphone board on top, one microphone on a twisted-pair lead" />
+      <p class="subtitle">A robot that finds a speaker playing music and drives to it, built on a two-channel analog microphone board and a TI MSP432 running digital filters and motor control in C.</p>
       <div class="params">
         <div><div class="label">Year</div><div class="value">2026</div></div>
-        <div><div class="label">Tools</div><div class="value">Analog circuits, PCB, embedded C</div></div>
+        <div><div class="label">Tools</div><div class="value">TI MSP432, embedded C, op-amps, PCB</div></div>
       </div>
     </section>
 
@@ -43,13 +44,27 @@
       <div class="results">
         <div class="panel"><div class="big">19 s</div><div class="label">Course time</div></div>
         <div class="panel"><div class="big">40 s</div><div class="label">Time limit</div></div>
+        <div class="panel"><div class="big">10 kHz</div><div class="label">Sample rate per channel</div></div>
       </div>
 
-      <h2>Hardware</h2>
-      <p>I brought up and debugged a two-channel op-amp amplifier and filter board, using an oscilloscope and function generator.</p>
+      <h2>Goal</h2>
+      <p>The robot started 1 m from a speaker placed somewhere behind it and had to reach within 2 inches of it in under 40 seconds. Along the way it had to sit still in silence, turn toward the louder side, and spin around when the sound was behind it.</p>
 
-      <h2>Firmware</h2>
-      <p>I programmed digital filtering and PWM motor control in embedded C. The robot finished the course in 19 seconds against a 40-second limit.</p>
+      <h2>Analog front end</h2>
+      <p>Each channel is an electret microphone biased through 2.2 k&Omega; from 5 V, AC-coupled into an inverting op-amp stage with adjustable gain from 100 to 200, followed by an adjustable RC low-pass filter and a unity-gain buffer. The op-amp runs from a single supply, so its non-inverting input sits at a mid-rail virtual ground. I tested the board stage by stage: power, input, gain, filter, and microphones.</p>
+      <figure>
+        <img src="../images/sound-tracking-robot-pcb.jpg" alt="The assembled two-channel sound-detector PCB with an op-amp in the center, trim potentiometers for gain and filter corner, and two microphones on twisted-pair leads" />
+        <figcaption><em>Figure 1.</em> The assembled two-channel microphone board.</figcaption>
+      </figure>
+
+      <h2>Sampling and filtering</h2>
+      <p>The MSP432's 14-bit ADC samples both channels at 10 kHz, 1000 samples each, giving a 100 ms snapshot. In C, a cascaded first-order high-pass and low-pass IIR filter removes the DC bias and out-of-band noise. The buffer is then split into ten 10 ms blocks, and the average of the block peaks gives a loudness for each ear.</p>
+
+      <h2>Steering</h2>
+      <p>The robot steers on a normalized balance, right minus left divided by their average, so overall volume cancels out. Outside a &plusmn;0.1 deadband it turns toward the louder side. Two microphones on one axis can't tell front from back, so when the source is on-axis the robot compares loudness with the previous cycle: a drop of more than 20% after moving means the speaker is behind, and it spins around. The motors run on 75 Hz PWM through two DRV8838 drivers.</p>
+
+      <h2>Result</h2>
+      <p>The robot passed every checkoff and finished the timed run in 19 seconds against the 40-second limit. Re-deriving the filters afterward, I found the low-pass corner was about 1.9 kHz instead of the 3 kHz I designed for, because the simple RC discretization formula breaks down as the corner approaches half the sample rate.</p>
 
       <!-- To add a figure:
       <figure>
@@ -60,7 +75,7 @@
     </article>
 
     <div class="next-prev">
-      <a href="rf-link-budgets.html">← Anechoic Chamber &amp; RF Link Budgets</a>
+      <a href="satellite-rf-link.html">← 3.8 GHz RF Link &amp; Satellite Receiver</a>
       <a href="fpga-dice-game.html">Dice Game State Machine on FPGA →</a>
     </div>
   </main>
